@@ -41,7 +41,7 @@ internal interface AccountLists {
     fun library(): Library
 }
 
-/** For the patch in the playlist screen of Flow. */
+/** For the hook in the playlist screen of Flow. */
 object AccountPlaylist {
     suspend fun read(context: Context, id: String): Pair<PlaylistInfo, List<Video>>? =
         EntryPointAccessors.fromApplication(context, AccountLists::class.java).library().playlist(id)

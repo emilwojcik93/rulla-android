@@ -1,6 +1,14 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Rulla: the identity of the app. The last line of app/build.gradle.kts applies this file, so that no patch touches
-// the version lines of Flow. Those lines change with each of its releases.
+// Rulla: the identity of the app and its part of the manifest. ci/apply.sh adds one line to app/build.gradle.kts that
+// applies this file, so that nothing names a line of Flow that changes with each of its releases.
+// One APK for the phone: arm64 only.
+android.defaultConfig.ndk.abiFilters.clear()
+android.defaultConfig.ndk.abiFilters.add('arm64-v8a')
+android.splits.abi.enable = false
+// rulla.xml: the car link, the account and the permissions of this app.
+androidComponents.onVariants(androidComponents.selector().all()) { variant ->
+    variant.sources.manifests.addStaticManifestFile('rulla.xml')
+}
 android.productFlavors.auth.applicationIdSuffix = null
 // The version of Flow as its build file names it, for the page about the app and for its list of changes.
 android.defaultConfig.buildConfigField('String', 'FLOW_VERSION', "\"${android.defaultConfig.versionName}\"")

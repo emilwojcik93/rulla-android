@@ -4,6 +4,7 @@ package io.github.aedev.flow.player.subtitle
 import com.google.common.truth.Truth.assertThat
 import io.github.aedev.flow.player.stream.CaptionFormat
 import io.github.aedev.flow.player.stream.ResolvedCaption
+import net.rulla.app.SubtitleCarry
 import org.junit.Test
 
 /** Rulla: the choice of the viewer stays for the next video. */
@@ -49,7 +50,7 @@ class RullaSubtitleCarryTest {
     @Test
     fun `captions that failed to load do not switch off the next video`() {
         val tracks = tracks(SubtitleAutoPolicy(enabled = true, languageTag = "en"))
-        tracks.select(null, keep = false)
+        SubtitleCarry.notAChoice { tracks.select(null) }
         tracks.load("v2", both, acceptsEmbedded = false)
         assertThat(tracks.selected?.language).isEqualTo("en")
     }

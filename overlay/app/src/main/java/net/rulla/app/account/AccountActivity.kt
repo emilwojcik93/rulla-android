@@ -186,7 +186,7 @@ private fun AccountScreen(
 private fun homeName(source: HomeSource) =
     if (source == HomeSource.ACCOUNT) R.string.rulla_home_account else R.string.rulla_home_app
 
-/** On the empty page of the subscriptions of Flow, for the patch there: only with an account. */
+/** On the empty page of the subscriptions of Flow, for the hook there: only with an account. */
 @Composable
 fun SubscriptionsFetch() {
     val context = LocalContext.current

@@ -1,0 +1,32 @@
+why = "The sound of the music goes to the car."
+
+[[edit]]
+file = "app/src/main/java/io/github/aedev/flow/service/Media3MusicService.kt"
+in = "fun musicRenderers("
+find = ".build()"
+put = '''
+.build()
+    // only the main player sends: the player of the end of a crossfade is silent while the car has the sound
+    .let { net.rulla.app.car.CarAudioSink(it, true, processor === equalizer) }'''
+
+[[edit]]
+file = "app/src/main/java/io/github/aedev/flow/service/Media3MusicService.kt"
+in = "fun observeOffload("
+find = "prefs.musicAudioOffloadEnabled.collect { $ON -> updateOffload { it.copy(enabledByUser = $ON) } }"
+put = '''
+val carOffload = net.rulla.app.car.Offload(this@Media3MusicService) { on -> updateOffload { it.copy(enabledByUser = on) } }
+            prefs.musicAudioOffloadEnabled.collect { carOffload.chosen(it) }'''
+
+[[edit]]
+file = "app/src/main/java/io/github/aedev/flow/service/Media3MusicService.kt"
+in = "fun initializePlayer("
+end = '''
+net.rulla.app.car.Car.music(player)
+'''
+
+[[edit]]
+file = "app/src/main/java/io/github/aedev/flow/service/Media3MusicService.kt"
+in = "fun onDestroy("
+start = '''
+net.rulla.app.car.Car.music(null)
+'''

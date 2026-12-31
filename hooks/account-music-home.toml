@@ -1,0 +1,8 @@
+why = "The account has no home page for music, so the settings offer no choice for it."
+lose = "The settings offer the home page of the YouTube account for music. With that choice, the music home of the app shows."
+
+[[edit]]
+file = "app/src/main/java/io/github/aedev/flow/ui/screens/settings/content/ContentSettingsScreen.kt"
+in = "group(key = \"content.music\","
+find = "accountFeeds != null"
+put = "net.rulla.app.account.FlowAccount.HAS_MUSIC_HOME && accountFeeds != null"

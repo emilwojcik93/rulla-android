@@ -1,0 +1,17 @@
+why = "Two tests of Flow expect what this app does in another way."
+lose = "Two unit tests of Flow fail: they expect a new choice of subtitles for each video, and the issue page of Flow."
+
+[[edit]]
+file = "app/src/test/java/io/github/aedev/flow/player/subtitle/SubtitleTracksTest.kt"
+in = "fun `turning captions off sticks for the video and a new video starts fresh`("
+find = "tracks.load(\"v2\", $REST) assertThat(tracks.selected?.language).isEqualTo(\"en\")"
+put = '''
+tracks.load("v2", $REST)
+        assertThat(tracks.selected).isNull()'''
+
+[[edit]]
+file = "app/src/test/java/io/github/aedev/flow/ui/screens/crash/CrashSummaryTest.kt"
+find = "url, ).startsWith($URL)"
+put = '''
+url,
+        ).startsWith("https://github.com/emilwojcik93/rulla-android/issues/new?template=bug_report.yml&title=%5BBug%5D%3A%20IllegalArgumentException")'''

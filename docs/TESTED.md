@@ -3,10 +3,21 @@
 ## Automatic (PC)
 
 `tests/run.sh`: film rules, the server with a pretend car, the privacy of the log. `tests/account/build.sh`: the
-sign-in library against made-up answers. `tests/run-log.sh`: the log sender against a small tus
+sign-in library against made-up answers.
+`tests/run.sh` also runs `tests/test_weave.py`, the tests of the tool that puts the hooks in. `tests/run-log.sh`: the log sender against a small tus
 server: start, stop, no network, wrong token, a long log, a restart, and no token or name in what is sent.
 
+## Unit tests of Flow
+
+Version 0.4.1 on Flow 3.1.0: 10673 tests. Three fail because of what this app is: `BackupRulesTest` does not know
+the store of the sign-in (`build.sh` checks the backup rules), and two tests of `AppLanguageListTest` expect all
+translations. `MusicBrainRankerTest` has one more failure; Flow 3.1.0 without our changes has it too.
+
 ## Android 15 emulator, with `tests/car.py` as the car
+
+Version 0.4.1, with a film and a song on the device: picture and sound reach the pretend car, the film plays on when
+the person leaves the app, and the phone gets the picture back when the car goes. An update from 0.3.4, where another
+icon was selected, leaves one launcher entry. Both APKs had the same test key for this.
 
 Version 0.4.0: the film reaches the pretend car, both ids are in the logs, "Detailed log" writes a line each second,
 and no title is in the log. An update from 0.3.4 with a sign-in to `tests/standin.py` stays signed in. If the person

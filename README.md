@@ -109,12 +109,16 @@ The complete source of an APK is:
 - this repository at the tag of the release,
 - and [Flow](https://github.com/Flow-Tube/Flow) at the commit in [ci/flow.version](ci/flow.version).
 
-That commit is on Flow's `main` branch after v3.0.5. It is not that release.
-
-The changes to Flow are in `patches/`. The new files are in `overlay/`. `build.sh` removes the other icons of Flow. They add the car link, the sign-in with a
-code, the log server, the name and icon "Rulla", and the version of this fork. They set the package name `net.rulla.app`, switch the
-updater off, and send "GitHub" and crash reports to this repository. Do not send problems with this fork to the
+The changes to Flow are three layers. The build file of Flow applies `overlay/app/rulla.gradle`, which adds
+`rulla.xml` to the manifest. `ci/apply.sh` replaces each icon and logo of Flow with a picture of this app and takes the
+sign-in of Flow out. The hooks in `hooks/` add calls to the Kotlin code of Flow: each names a function and a
+statement, not a line. The new files are in `overlay/`. They add the car link, the sign-in with a code, the log
+server, the name and icon "Rulla", and the version of this fork. They set the package name `net.rulla.app`, switch
+the updater off, and send "GitHub" and crash reports to this repository. Do not send problems with this fork to the
 authors of Flow.
+
+If a new release of Flow changes a place so that a hook for a feature that is not necessary does not fit, the app
+comes out without that feature. The notes of that release name it.
 
 ## Build
 
@@ -126,6 +130,9 @@ You need JDK 21, `ANDROID_HOME` with the platform `android-37.1`, `zip`, and Lin
 The result is `dist/rulla-android-<version>.apk`. The script signs it with `~/.android/rulla-debug.keystore` and
 makes that file if it is not there. `KEYSTORE`, `KEY_ALIAS` and `KEY_PASSWORD` select another key.
 An APK with another key cannot update an installed release.
+
+`ci/history.sh` tries the hooks on releases of Flow without a build. The workflow `history.yml`, started by hand,
+also compiles the code.
 
 ## Licence
 

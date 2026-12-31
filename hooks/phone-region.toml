@@ -1,0 +1,7 @@
+why = "A region that the person did not choose is the country of the phone."
+lose = "A region that the person did not choose is US."
+
+[[edit]]
+file = "app/src/main/java/io/github/aedev/flow/data/local/PlayerPreferences.kt"
+find = "preferences[DeviceKeys.TRENDING_REGION] ?: \"US\""
+put = "preferences[DeviceKeys.TRENDING_REGION] ?: net.rulla.app.Region.ofPhone(context)"

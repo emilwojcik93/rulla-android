@@ -1,0 +1,13 @@
+why = "The car gets the chapters of a film."
+lose = "The car shows no chapters."
+
+[[edit]]
+file = "app/src/main/java/io/github/aedev/flow/ui/screens/player/SecondaryMetadataApplier.kt"
+in = "fun applyChapters("
+end = '''
+net.rulla.app.car.Car.chapters(
+    result.videoId,
+    result.chapters.map { it.startTimeSeconds }.toIntArray(),
+    result.chapters.map { it.title }.toTypedArray(),
+)
+'''

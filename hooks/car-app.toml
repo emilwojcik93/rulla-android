@@ -1,0 +1,17 @@
+why = "The car link starts with the app, and the settings show it and the account."
+
+[[edit]]
+file = "app/src/main/java/io/github/aedev/flow/FlowApplication.kt"
+in = "fun onCreate("
+find = "super.onCreate()"
+after = "net.rulla.app.car.Car.init(this)"
+
+[[edit]]
+file = "app/src/main/java/io/github/aedev/flow/ui/screens/settings/home/SettingsHomeContent.kt"
+in = "fun SettingsListScope.homeContent("
+start = '''
+group(key = "rulla") {
+    row("rulla.car") { net.rulla.app.car.CarEntry(it) }
+    row("rulla.account") { net.rulla.app.account.AccountEntry(it) }
+}
+'''

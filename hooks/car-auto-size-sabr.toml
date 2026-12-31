@@ -1,0 +1,7 @@
+why = "The quality \"Auto\" of the SABR player takes no source that is larger than the screen of the car."
+lose = "With the quality \"Auto\", a film can load larger than the screen of the car: more data and heat."
+
+[[edit]]
+file = "app/src/main/java/io/github/aedev/flow/player/quality/SabrSessionQuality.kt"
+find = "val maxAutoHeight = autoHeightCap($ARGS)"
+put = "val maxAutoHeight = net.rulla.app.car.sourceCap(autoHeightCap($ARGS))"

@@ -205,6 +205,9 @@ class FlowAccount private constructor(private val context: Context) {
         /** A list of the account that Flow can not make or change. */
         const val MAKES_PLAYLISTS = false
 
+        /** The account has no home page for music. */
+        const val HAS_MUSIC_HOME = false
+
         @SuppressLint("StaticFieldLeak") // the application context
         @Volatile
         private var instance: FlowAccount? = null

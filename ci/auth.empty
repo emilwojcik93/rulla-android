@@ -1,0 +1,12 @@
+# The places of Flow for an account that stay empty in this app: the app behaves there as signed out. AccountModule
+# of overlay/ fills the others. ci/apply.sh reports a new place that is in neither list.
+RequestSigner
+ProfileSheetEntry
+AccountAudio
+AccountInbox
+CommentAccount
+LiveChatAccount
+AccountIdentity
+AccountSync
+AccountPrompts
+AccountWatch

@@ -1,0 +1,9 @@
+why = "The list of changes marks the version of Flow that the app has."
+lose = "The list of changes marks no version as installed."
+
+[[edit]]
+file = "app/src/main/java/io/github/aedev/flow/ui/screens/settings/about/ChangelogSheet.kt"
+find = "versionOf(BuildConfig.VERSION_NAME.substringBefore($MARK))"
+put = "versionOf(BuildConfig.FLOW_VERSION)"
+[[edit.or]]
+find = "versionOf(BuildConfig.VERSION_NAME)"

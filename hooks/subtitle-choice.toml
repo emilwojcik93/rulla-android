@@ -1,0 +1,28 @@
+# Without it, RullaSubtitleCarryTest fails, and SubtitleTracksTest with the changes of tests-of-flow.toml.
+why = "The choice of subtitles stays for the next video."
+lose = "The choice of subtitles ends with the video."
+
+[[edit]]
+file = "app/src/main/java/io/github/aedev/flow/player/subtitle/SubtitleTracks.kt"
+in = "class SubtitleTracks"
+find = "private var refreshPending = false"
+after = "private val carry = net.rulla.app.SubtitleCarry()"
+
+[[edit]]
+file = "app/src/main/java/io/github/aedev/flow/player/subtitle/SubtitleTracks.kt"
+in = "class SubtitleTracks"
+find = "null -> automatic($OPTIONS)"
+put = "null -> carry.choose($OPTIONS) { automatic($OPTIONS) }"
+
+[[edit]]
+file = "app/src/main/java/io/github/aedev/flow/player/subtitle/SubtitleTracks.kt"
+in = "fun select("
+start = '''
+carry.chose(url) { wanted -> options.firstOrNull { it.url == wanted }?.language }
+'''
+
+[[edit]]
+file = "app/src/main/java/io/github/aedev/flow/ui/screens/player/effects/PlayerLoadEffects.kt"
+in = "fun SubtitleLoadErrorEffect("
+find = "SubtitleSelection.disable()"
+put = "net.rulla.app.SubtitleCarry.notAChoice { SubtitleSelection.disable() }"

@@ -1,0 +1,8 @@
+why = "The player on the phone says that the film is in the car."
+lose = "The player on the phone does not say that the film is in the car."
+
+[[edit]]
+file = "app/src/main/java/io/github/aedev/flow/ui/components/videoplayer/VideoPlayerSurface.kt"
+in = "fun VideoPlayerSurface("
+find = "if (sphericalView != null) { Box("
+before = "net.rulla.app.car.CarNotice()"

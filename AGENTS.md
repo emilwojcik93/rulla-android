@@ -2,14 +2,20 @@
 
 ## Goal
 
-An unofficial fork of Flow (GPL-3.0) as patches and overlay. The phone plays YouTube and sends film and sound to the
+An unofficial fork of Flow (GPL-3.0) as hooks and overlay. The phone plays YouTube and sends film and sound to the
 car app Rulla. `ci/flow.version` names the commit of Flow.
 
 ## Map
 
 - `overlay/`: new files, with the same paths as in Flow. `net/rulla/app/car/` is the car link and the logs.
   `app/rulla/account/` is the sign-in library (no Android classes). `net/rulla/app/account/` joins it with Flow.
-- `patches/`: one `git diff` for each changed file of Flow.
+- `hooks/*.toml`: one file for one feature. Each edit names a function and a statement of Flow. `lose` marks a
+  feature that the app can live without.
+- `ci/apply.sh SOURCE [REPORT]`: all changes to a clean checkout: `ci/weave.py` (hooks), the overlay, `ci/steps.py`
+  (pictures, addresses, sign-in, launcher, the line that applies `rulla.gradle`). No Android SDK, no network. Exit 4: it does
+  not fit.
+- `ci/history.sh`: tries `ci/apply.sh` on releases of Flow. `ci/compile.sh FOLDER` compiles a source that has our
+  changes. The workflow `history.yml`, started by hand, does both for the newest releases and `main`.
 - `tests/`: PC tests, `car.py` (pretend car), `account/` (library tests), `standin.py` (pretend YouTube).
 - `docs/`: `PROTOCOL.md` (copy), `TESTED.md`. `openspec/specs/`: requirements.
 
@@ -23,19 +29,46 @@ car app Rulla. `ci/flow.version` names the commit of Flow.
    `python3 tests/car.py 127.0.0.1 47910 90 /tmp/car`. `tests/times.py` and `tests/flash.py` judge the result.
 6. For an emulator, set `abiFilters` to `x86_64` in the checkout. Do not commit that.
 
-## Change a file of Flow
+## Change what Flow does
 
-1. Change it in a checkout that has the patches and the overlay.
-2. Write its patch again: `git diff FILE > patches/<name>.patch`.
-3. Put a new file into `overlay/`.
+Use the first that can do the work:
 
-Keep patches small. The car logic goes into `overlay/`; a patch only calls it. No patch changes the code that gets
-streams from YouTube, or `versionName` or `versionCode` (`overlay/app/rulla.gradle` sets them).
+1. `overlay/app/rulla.gradle` and `overlay/app/rulla.xml`: build settings and manifest.
+2. `ci/steps.py`: a change by a pattern of names, such as a picture.
+3. A hook. Start or end of a function is better than its middle. Always give `in` for a place in a function.
+   `gone = "..."` is only for an edit that takes something of Flow away.
+
+The logic goes into `overlay/`; a hook only calls it. No hook changes the code that gets streams from YouTube.
+`versionName` and `versionCode` come from `overlay/app/rulla.gradle`. Do not change `ci/weave.py` and
+`tests/test_weave.py`: they are copies of a tool that another repository uses too.
+
+## A hook does not fit
+
+1. `ci/flow.sh flow`, then `ci/apply.sh "$PWD/flow" report.md`. The report names the feature, the edit, the place
+   that is not there and the lines that look most like it.
+2. Find in the checkout where Flow does that work now: `git grep` for the names in `find` and `in`.
+3. Change `in` and `find` in the hook file. Add `[[edit.or]]` if older releases must fit too.
+4. `git -C flow checkout -f . && git -C flow clean -fdx`, then do step 1 again, and build.
+5. `ci/history.sh` shows the effect on other releases.
+
+`ci/steps.py` stops the build only for a second launcher entry or none, the sign-in of Flow, and a picture with the
+logo of Flow. `build.sh` stops it for a backup rule that takes our files. All else is a note in the report.
+
+Special cases of the report:
+
+- `sign-in`: Flow has a new place for an account. Bind it in `net/rulla/app/account/AccountModule.kt`, or add its
+  name to `ci/auth.empty`.
+- `pictures`: Flow has a picture with a new kind of name. Add the pattern to `PICTURES` in `ci/steps.py`.
+- `own-addresses`: no link to Flow was found, or a file still names its issues page. Check where the page about the app and the crash page send people.
+- `launcher`: Flow changed its launcher entry. Change `ALIAS` in `ci/steps.py`, `rulla.xml` and the hook `one-icon`.
+  An installed app must keep one launcher entry.
 
 ## Release
 
 `follow.yml` looks each day for a stable release of Flow. It runs `ci/follow.sh`, tests and builds, then commits,
 tags and starts `release.yml` for a pre-release. If it fails, it opens one issue. It starts a missing release again.
+Each day it also tries the hooks on the `main` branch of Flow and writes the result to the summary of the run. The
+notes of a pre-release name the features that are left out.
 
 `release.yml` signs the APK that `build.yml` made. The job with the key runs no code of Flow and no `build.sh`.
 
@@ -53,14 +86,14 @@ tags and starts `release.yml` for a pre-release. If it fails, it opens one issue
 - At a pause the car drops what it did not play. After the pause the phone goes back by that time.
 - A car that comes to a paused film gets no picture until the film plays.
 - With a car connected, the quality "Auto" takes no HDR. The player of Shorts does not go to the car.
-- `patches/AuthModule.kt.patch` removes the classes of Flow's own sign-in from all places.
+- `ci/steps.py` takes all bindings of Flow's own sign-in out of `AuthModule.kt`.
 - The token of the code works only with requests of a television client. YouTube Music needs another one.
 - The pending sign-in code is kept encrypted, so the wait continues after Android ended the process.
 
 ## Rules
 
-- The interface, numbers and dates are English (`patches/AppLanguageManager.kt.patch`). What follows the person uses
-  `AppLanguageManager.phoneLocale`.
+- The interface, numbers and dates are English (`hooks/english.toml`). What follows the person uses
+  `net.rulla.app.Phone.locale` (`hooks/phone-language.toml`).
 - The interface is English only. Our texts are in `values/`. Do not add `values-xx`.
 - `RemoteLog` sends only the lines of `Journal` and crash traces without messages.
 - The log token is in an encrypted file (`LogToken`). It goes into no text and no log. A new server address
@@ -73,3 +106,9 @@ tags and starts `release.yml` for a pre-release. If it fails, it opens one issue
   (`tests/privacy.sh`).
 - "Use while driving" is off at first.
 - Test data is made up. No data of a real account or person in this repository.
+
+## Unit tests of Flow
+
+`BackupRulesTest` (it does not know the store `rulla_account`; `build.sh` checks the backup rules) and two tests of
+`AppLanguageListTest` (they expect all translations, this app is English only) fail because of what this app is.
+`MusicBrainRankerTest` (rotation order) also fails on Flow 3.1.0 without our changes.

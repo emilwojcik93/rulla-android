@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The banner of Android TV: the mark of Rulla on its color. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="160dp"
+    android:height="90dp"
+    android:viewportWidth="320"
+    android:viewportHeight="180">
+    <path
+        android:fillColor="#FFBE1E3C"
+        android:pathData="M0,0h320v180h-320z" />
+    <group
+        android:scaleX="5"
+        android:scaleY="5"
+        android:translateX="100"
+        android:translateY="30">
+        <path
+            android:fillColor="#FFFFFFFF"
+            android:pathData="M8.64 3.94L17.28 9.12L8.64 14.3Z M9.36 15.72a2.52 2.52 0 1 0 0.01 0Z M9.36 16.92a1.32 1.32 0 1 1 -0.01 0Z M13.2 19.44H18.24V20.64H13.2Z" />
+    </group>
+</vector>

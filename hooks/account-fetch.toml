@@ -1,0 +1,9 @@
+why = "The empty page of the subscriptions offers to fetch them from the account."
+lose = "The empty page of the subscriptions has no button for the account."
+
+[[edit]]
+file = "app/src/main/java/io/github/aedev/flow/ui/screens/subscriptions/SubscriptionsEmptyState.kt"
+in = ["fun SubscriptionsEmptyState(", "Column("]
+end = '''
+net.rulla.app.account.SubscriptionsFetch()
+'''

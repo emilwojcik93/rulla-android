@@ -1,0 +1,33 @@
+why = "The phone app can go away while the film is in the car: it plays on, with no small window."
+
+[[edit]]
+file = "app/src/main/java/io/github/aedev/flow/MainActivity.kt"
+in = "fun onDestroy("
+find = "GlobalPlayerState.release()"
+put = "if (!net.rulla.app.car.Car.takes()) GlobalPlayerState.release()"
+
+[[edit]]
+file = "app/src/main/java/io/github/aedev/flow/MainActivity.kt"
+in = "fun handleBackgroundPlaybackOnStop("
+find = "if ($WHEN) return"
+put = "if ($WHEN || net.rulla.app.car.Car.takes()) return"
+
+[[edit]]
+file = "app/src/main/java/io/github/aedev/flow/MainActivity.kt"
+in = "fun pauseVideoForBackground("
+start = '''
+// The film is not on the phone but in the car: leaving the app changes nothing.
+if (net.rulla.app.car.Car.takes()) return
+'''
+
+[[edit]]
+file = "app/src/main/java/io/github/aedev/flow/player/PictureInPictureHelper.kt"
+in = "fun enterPipMode("
+start = '''
+if (net.rulla.app.car.Car.takes()) return false
+'''
+
+[[edit]]
+file = "app/src/main/java/io/github/aedev/flow/player/PictureInPictureHelper.kt"
+find = "setAutoEnterEnabled($ON)"
+put = "setAutoEnterEnabled($ON && !net.rulla.app.car.Car.takes())"

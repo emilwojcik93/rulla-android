@@ -1,0 +1,8 @@
+why = "The subscriptions of the account come to the app by themselves."
+lose = "The subscriptions of the account do not come by themselves. The page of the account can still fetch them."
+
+[[edit]]
+file = "app/src/main/java/io/github/aedev/flow/FlowApplication.kt"
+in = "fun onCreate("
+find = "super.onCreate()"
+after = "net.rulla.app.account.SubscriptionSync.start(this)"

@@ -1,0 +1,21 @@
+why = "The picture of the main player goes to the car, and the phone screen does not stop it."
+
+[[edit]]
+file = "app/src/main/java/io/github/aedev/flow/player/factory/PlayerFactory.kt"
+in = "fun createRenderersFactory("
+find = "CustomRenderersFactory("
+put = "net.rulla.app.car.CarRenderersFactory("
+
+[[edit]]
+file = "app/src/main/java/io/github/aedev/flow/player/EnhancedPlayerManager.kt"
+in = "fun enterAudioOnly("
+start = '''
+// A car shows the picture while the phone is in the pocket. "Sound only", chosen by hand, still counts.
+if (net.rulla.app.car.Car.takes() && !audioOnlyMode.held) return
+'''
+
+[[edit]]
+file = "app/src/main/java/io/github/aedev/flow/player/EnhancedPlayerManager.kt"
+in = "fun restoreVideoOutput("
+find = "audioOnlyMode.restore($OK)"
+put = "audioOnlyMode.restore($OK || net.rulla.app.car.Car.takes())"

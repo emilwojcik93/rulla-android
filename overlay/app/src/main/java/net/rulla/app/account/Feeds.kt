@@ -20,7 +20,8 @@ class Feeds @Inject constructor(@ApplicationContext context: Context) : AccountF
     private val account = FlowAccount.get(context)
 
     override val homeLabel = R.string.rulla_account_home
-    override val musicHomeLabel = 0 // no choice of a music home
+    // A real text: without the hook account-music-home the settings offer the choice, and the home of Flow shows.
+    override val musicHomeLabel = R.string.rulla_account_home
     override val accountKey: Flow<String?> = account.keys
 
     override suspend fun currentAccountKey() = account.currentKey()

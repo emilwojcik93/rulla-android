@@ -6,13 +6,11 @@ set -eu
 cd "$(dirname "$0")/.."
 out=$(mktemp -d)
 trap 'rm -rf "$out"' EXIT
-# each line of a patch belongs to it: a header, or a line that the numbers of a hunk count
-for p in patches/*.patch; do
-    awk 'old > 0 || new > 0 { c = substr($0, 1, 1); if (c == "-") old--; else if (c == "+") new--; else if (c == " ") { old--; new-- }
-             else if (c != "\\") { print FILENAME ":" NR ": not a line of a hunk"; exit 1 } next }
-         /^@@ / { split($2, a, ","); split($3, b, ","); old = a[2] == "" ? 1 : a[2]; new = b[2] == "" ? 1 : b[2]; next }
-         !/^(diff --git |index |--- |\+\+\+ |new file |deleted file |\\ )/ { print FILENAME ":" NR ": not a line of a patch"; exit 1 }' "$p"
-done
+# the tool that puts the hooks in, and the form of each hook file
+python3 -I tests/test_weave.py
+empty=$(mktemp -d "$out/empty.XXXXXX")
+code=0; python3 -I ci/weave.py hooks "$empty" --check > /dev/null 2>&1 || code=$?
+[ "$code" != 2 ] || { echo "a hook file is wrong: python3 ci/weave.py hooks FLOW --check" >&2; exit 1; }
 src=overlay/app/src/main/java/net/rulla/app/car
 "${JAVA_HOME:+$JAVA_HOME/bin/}javac" -encoding UTF-8 --release 17 -d "$out" \
     $src/CarServer.java $src/Cars.java $src/Text.java $src/Caps.java $src/Sizes.java $src/SendQueue.java \

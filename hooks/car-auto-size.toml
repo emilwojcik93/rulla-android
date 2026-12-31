@@ -1,0 +1,16 @@
+why = "The quality \"Auto\" takes no source that is larger than the screen of the car."
+lose = "With the quality \"Auto\", a film can load larger than the screen of the car: more data and heat."
+
+[[edit]]
+file = "app/src/main/java/io/github/aedev/flow/player/config/VideoSizeCap.kt"
+in = "fun fits("
+find = "val height = $VALUE ?: return true"
+after = "if (!net.rulla.app.car.Car.fitsSource(width, height)) return false"
+
+[[edit]]
+file = "app/src/main/java/io/github/aedev/flow/player/quality/ViewportTrackSelection.kt"
+in = "fun fitsViewport("
+find = "!PlayerViewport.small || PlayerViewport.fitsSmall($W, $H)"
+put = '''
+net.rulla.app.car.Car.fitsSource($W, $H) &&
+            (!PlayerViewport.small || PlayerViewport.fitsSmall($W, $H))'''

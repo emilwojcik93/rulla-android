@@ -1,0 +1,34 @@
+why = "What follows the person, and not the interface, uses the language of the phone."
+lose = "Subtitles, the charset of their files, lyrics, the feed and the language filter follow English, not the language of the phone."
+
+[[edit]]
+file = "app/src/main/java/io/github/aedev/flow/utils/AppLanguageManager.kt"
+in = "fun wrapContext("
+start = '''
+net.rulla.app.Phone.locale = deviceLocale(base)
+'''
+
+[[edit]]
+file = "app/src/main/java/io/github/aedev/flow/player/preview/FeedPreviewStreams.kt"
+find = "Locale.getDefault().language"
+put = "net.rulla.app.Phone.locale.language"
+
+[[edit]]
+file = "app/src/main/java/io/github/aedev/flow/data/recommendation/FlowNeuroEngine.kt"
+find = "NeuroLanguages.normalize(Locale.getDefault().language)"
+put = "NeuroLanguages.normalize(net.rulla.app.Phone.locale.language)"
+
+[[edit]]
+file = "app/src/main/java/io/github/aedev/flow/data/localmedia/LocalLyricsReader.kt"
+find = "legacyTextCharset(Locale.getDefault())"
+put = "legacyTextCharset(net.rulla.app.Phone.locale)"
+
+[[edit]]
+file = "app/src/main/java/io/github/aedev/flow/data/localmedia/LocalSubtitles.kt"
+find = "legacyTextCharset(Locale.getDefault())"
+put = "legacyTextCharset(net.rulla.app.Phone.locale)"
+
+[[edit]]
+file = "app/src/main/java/io/github/aedev/flow/utils/ForeignLanguage.kt"
+find = "Resources.getSystem().configuration.locales"
+put = "(androidx.core.app.LocaleManagerCompat.getSystemLocales(context).unwrap() as LocaleList)"

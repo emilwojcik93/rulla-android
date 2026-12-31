@@ -8,7 +8,7 @@ import android.content.Intent;
 import android.os.Bundle;
 import android.view.Surface;
 
-/** The car link as the player and the screens of the app see it. The patches call only this class. */
+/** The car link as the player and the screens of the app see it. The hooks in Flow call this class. */
 public final class Car {
     /** The message to the video renderer: look at {@link #output()} again (Renderer.MSG_CUSTOM_BASE). */
     public static final int MSG_OUTPUT = 10000;

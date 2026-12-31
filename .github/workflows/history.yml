@@ -1,0 +1,108 @@
+# Started by hand: do our changes fit the newest releases of Flow and its main branch, and does the Kotlin and Java code
+# compile with them? One job for each. The jobs run code of Flow: they have no secret and no write permission.
+name: history
+on:
+  workflow_dispatch:
+    inputs:
+      count:
+        description: "How many of the newest stable releases"
+        default: "3"
+permissions:
+  contents: read
+jobs:
+  list:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    outputs:
+      refs: ${{ steps.list.outputs.refs }}
+    steps:
+      - name: The newest releases and the main branch
+        id: list
+        env:
+          COUNT: ${{ inputs.count }}
+        run: |
+          [[ $COUNT =~ ^[1-9][0-9]?$ ]] || { echo "count must be a number from 1 to 99"; exit 1; }
+          # The names of tags come from another project: only a plain version number goes on.
+          refs=$(git ls-remote --tags --refs https://github.com/Flow-Tube/Flow.git \
+              | sed -n 's|.*refs/tags/\(v[0-9]*\.[0-9]*\.[0-9]*\)$|\1|p' | sort -V | tail -n "$COUNT" \
+              | jq -Rsc 'split("\n") | map(select(. != "")) + ["main"]')
+          echo "refs=$refs" >> "$GITHUB_OUTPUT"
+
+  try:
+    needs: list
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        ref: ${{ fromJSON(needs.list.outputs.refs) }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        with:
+          distribution: temurin
+          java-version: "21"
+      - name: Source of Flow, then our changes
+        env:
+          REF: ${{ matrix.ref }}
+        run: |
+          code=0
+          ci/history.sh "$REF" > "$RUNNER_TEMP/fit.txt" || code=$?
+          echo "FIT=$code" >> "$GITHUB_ENV"
+          git init -q flow
+          git -C flow fetch -q --depth 1 https://github.com/Flow-Tube/Flow.git "$REF"
+          git -C flow -c advice.detachedHead=false checkout -q FETCH_HEAD
+          [ "$code" != 0 ] || ci/apply.sh flow
+      - name: Compile
+        if: env.FIT == '0'
+        id: compile
+        continue-on-error: true
+        shell: bash
+        run: |
+          yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "platforms;android-37.1" > /dev/null || true
+          ci/compile.sh flow 2>&1 | tee "$RUNNER_TEMP/compile.log"
+      - name: Result
+        env:
+          REF: ${{ matrix.ref }}
+          COMPILED: ${{ steps.compile.outcome }}
+        run: |
+          mkdir result
+          case $COMPILED in
+            success) compiled=yes ;;
+            failure) compiled=no ;;
+            *) compiled="not tried" ;;
+          esac
+          line=$(head -n 1 "$RUNNER_TEMP/fit.txt" | tr -cd 'A-Za-z0-9 _.,;:/-')
+          printf '| %s | %s |\n' "$line" "$compiled" > "result/$REF.row"
+          if [ "$compiled" = no ]; then
+              { printf '%s\n' "$REF"; grep -E '^e: |: error:|What went wrong' "$RUNNER_TEMP/compile.log" | head -n 20; } > "result/$REF.errors" || true
+          fi
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: result-${{ matrix.ref }}
+          path: result
+          retention-days: 14
+
+  table:
+    needs: [list, try]
+    if: always() && needs.list.result == 'success'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          pattern: result-*
+          path: result
+          merge-multiple: true
+      - name: One table
+        run: |
+          { printf '| Our changes | Compiles |\n|---|---|\n'
+            ls result/*.row | sort -V | xargs cat
+            # Lines of a compiler log: show them as text.
+            for f in result/*.errors; do
+                [ -f "$f" ] || continue
+                printf '\n~~~~~~\n'; sed 's/^/    /' "$f"; printf '~~~~~~\n'
+            done; } >> "$GITHUB_STEP_SUMMARY"

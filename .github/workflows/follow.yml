@@ -1,4 +1,4 @@
-# Each day: a new stable release of Flow? Pin it, apply the patches, build and test. Good: commit, tag and start
+# Each day: a new stable release of Flow? Pin it, put the hooks in, build and test. Good: commit, tag and start
 # release.yml for a pre-release. Not good: one issue. A tag of the version in the sources without a release is
 # started again. A success closes the issue. The job that runs code of Flow has no secret and no write permission.
 name: follow
@@ -87,6 +87,15 @@ jobs:
               yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "platforms;android-37.1" > /dev/null || true
               sh tests/run.sh && ci/flow.sh flow && sh tests/account/build.sh "$PWD/flow" && sh build.sh "$PWD/flow"
           } 2>&1 | tee "$RUNNER_TEMP/build.log"
+      # An early sign for the next release: a try of the hooks, no build. It never fails the run.
+      - name: The hooks on the main branch of Flow
+        if: always()
+        continue-on-error: true
+        run: |
+          out=$(timeout 600 ci/history.sh main 2>&1) && code=0 || code=$?
+          { echo "## Hooks on the main branch of Flow"; echo; echo '~~~~~~'; printf '%s\n' "$out" | tr -d '~'; echo '~~~~~~'; } \
+              >> "$GITHUB_STEP_SUMMARY"
+          [ "$code" = 0 ] || echo "::warning::the hooks do not all fit the main branch of Flow, see the summary"
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: failure()
         with:

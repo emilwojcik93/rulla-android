@@ -68,6 +68,13 @@ jobs:
           { if [ ${#pre[@]} -gt 0 ]; then printf 'Automatic build for a new Flow. Not tested in a car.\n\n'; fi
             printf 'Experiment.\n\n'
             awk -v v="## $version" '$0 == v { on = 1; next } /^## / { on = 0 } on' CHANGELOG.md
+            # The names and our own texts of the features that are left out. Not the lines of the report under them:
+            # they can hold text of Flow.
+            if [ ${#pre[@]} -gt 0 ] && [ -f release/report.md ]; then
+                printf '\n'; grep -E '^### [A-Za-z0-9_-]+: left out\. ' release/report.md | head -n 50 || true
+                # A note is for a person: only its name, because its text can hold text of Flow.
+                sed -nE 's/^### ([A-Za-z0-9_-]+): note$/To check before use: \1\n/p' release/report.md | sort -u | head -n 50
+            fi
             printf '\nSource (GPL-3.0): this repository at the tag %s, and Flow at https://github.com/Flow-Tube/Flow/commit/%s\n' \
                 "$GITHUB_REF_NAME" "$commit"; } > "$RUNNER_TEMP/notes.md"
           cd release

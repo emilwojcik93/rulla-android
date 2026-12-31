@@ -1,0 +1,8 @@
+why = "The quality \"Auto\" takes no HDR for the car: its screen does not show HDR."
+lose = "With the quality \"Auto\", an HDR film can look pale in the car."
+
+[[edit]]
+file = "app/src/main/java/io/github/aedev/flow/player/quality/VideoDecoderSupport.kt"
+in = "fun forAuto("
+find = "screenShowsHdr()"
+put = "screenShowsHdr() && !net.rulla.app.car.Car.takes()"

@@ -1,0 +1,17 @@
+why = "The interface, the numbers and the dates are English."
+lose = "Numbers and dates can follow the language of the phone, and the settings can offer the language."
+
+[[edit]]
+file = "app/src/main/java/io/github/aedev/flow/utils/AppLanguageManager.kt"
+in = "fun resolveLanguageTag("
+start = '''
+// Rulla: always English, with the country of the phone. On Android 13+ the system keeps it as the per-app language.
+val country = deviceLocale(context).country
+val english = if (country.length == 2) "en-$country" else "en"
+if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU && systemLanguageTag(context) != english) {
+    setSystemLanguageTag(context, english)
+}
+if (loadSelectedLanguageTag(context) != english) saveLanguageTag(context, english)
+applied.value = english
+return english
+'''

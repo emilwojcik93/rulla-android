@@ -1,0 +1,30 @@
+why = "There is one app icon: no choice in the settings, one entry in the launcher, and an update gives the normal entry back."
+lose = "The settings offer a choice of the app icon where each icon has the same picture."
+
+[[edit]]
+file = "app/src/main/java/io/github/aedev/flow/platform/AppIconController.kt"
+in = "fun apply("
+start = '''
+if (suffix != io.github.aedev.flow.util.AppIcons.DEFAULT_SUFFIX) return
+'''
+
+[[edit]]
+file = "app/src/main/java/io/github/aedev/flow/platform/AppIconController.kt"
+in = "fun repair("
+start = '''
+// also an alias that an earlier version of this app left switched on goes off
+apply(io.github.aedev.flow.util.AppIcons.DEFAULT_SUFFIX)
+return
+'''
+
+[[edit]]
+file = "app/src/main/java/io/github/aedev/flow/ui/screens/settings/appearance/AppearanceScreen.kt"
+find = "nav(AppearanceIndex.appIcon, $REST)"
+put = ""
+gone = "The settings offer no choice of the app icon."
+
+[[edit]]
+file = "app/src/main/java/io/github/aedev/flow/ui/screens/settings/index/AppearanceIndex.kt"
+find = "appIcon,"
+put = ""
+gone = "The search has no entry for the app icon."

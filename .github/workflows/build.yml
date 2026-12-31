@@ -37,7 +37,7 @@ jobs:
           path: |
             ~/.gradle/caches
             ~/.gradle/wrapper
-          key: gradle-${{ hashFiles('ci/flow.version', 'patches/**', 'overlay/**') }}
+          key: gradle-${{ hashFiles('ci/flow.version', 'hooks/**', 'overlay/**', 'ci/*.py', 'ci/apply.sh') }}
           restore-keys: gradle-
       - name: Tests
         run: sh tests/run.sh
@@ -48,11 +48,16 @@ jobs:
         run: sh tests/account/build.sh "$PWD/flow"
       - name: Build
         run: sh build.sh "$PWD/flow"
+      - name: Features that are left out
+        run: |
+          [ ! -s dist/report.md ] || { echo "::warning::some features of this app are left out, see the summary"
+              cat dist/report.md >> "$GITHUB_STEP_SUMMARY"; }
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: rulla-android
           path: |
             dist/*.apk
             dist/*-symbols.zip
+            dist/report.md
           if-no-files-found: error
           retention-days: 14

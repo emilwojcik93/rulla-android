@@ -1,0 +1,34 @@
+why = "The page about the app shows the mark of Rulla, the version of Flow, the id of the installation and no page of Flow's community."
+lose = "The page about the app has no version of Flow and no id of the installation, and it has the link to Reddit of Flow."
+
+[[edit]]
+file = "app/src/main/java/io/github/aedev/flow/ui/screens/settings/about/AboutScreen.kt"
+in = "fun AboutHeader("
+find = "Icon(painter = painterResource(R.drawable.ic_notification_logo), $REST)"
+put = "io.github.aedev.flow.ui.screens.home.FlowHeaderLogoIcon(isDeepFlowActive = false, modifier = Modifier.size(LogoSize))"
+
+[[edit]]
+file = "app/src/main/java/io/github/aedev/flow/ui/screens/settings/about/AboutScreen.kt"
+in = "fun AboutHeader("
+find = "text = stringResource(R.string.app_name),"
+put = "text = stringResource(R.string.app_name) + \" · \" + stringResource(R.string.rulla_based_on, io.github.aedev.flow.BuildConfig.FLOW_VERSION),"
+
+[[edit]]
+file = "app/src/main/java/io/github/aedev/flow/ui/screens/settings/about/AboutScreen.kt"
+in = "fun AboutHeader("
+find = "stringResource(R.string.v_version_template, $NAME, $CODE),"
+put = '''
+stringResource(R.string.v_version_template, $NAME, $CODE) +
+                " · id " + net.rulla.app.car.InstallId.get(context),'''
+
+[[edit]]
+file = "app/src/main/java/io/github/aedev/flow/ui/screens/settings/about/AboutScreen.kt"
+find = "nav(AboutIndex.reddit, $REST)"
+put = ""
+gone = "The link to the community of Flow is not on the page."
+
+[[edit]]
+file = "app/src/main/java/io/github/aedev/flow/ui/screens/settings/index/AboutIndex.kt"
+find = ", reddit"
+put = ""
+gone = "The search has no entry for the community of Flow."

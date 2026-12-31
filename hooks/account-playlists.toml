@@ -1,0 +1,39 @@
+why = "The playlists of the account open, show no count that is not known, and offer no move that fails."
+lose = "A playlist of the account does not open its videos, can show the count -1, and offers a move that fails."
+
+[[edit]]
+file = "app/src/main/java/io/github/aedev/flow/ui/components/PlaylistCard.kt"
+in = "fun PlaylistCard("
+find = "videoCount = $LIST.videoCount,"
+put = "videoCount = $LIST.videoCount.takeIf { it >= 0 }, // below 0: not known"
+
+[[edit]]
+file = "app/src/main/java/io/github/aedev/flow/ui/screens/playlists/PlaylistCardRow.kt"
+find = "Text(text = if (isMusic)"
+before = "if (playlist.videoCount >= 0)"
+
+[[edit]]
+file = "app/src/main/java/io/github/aedev/flow/ui/screens/playlists/PlaylistCompactRow.kt"
+find = "subtitle = if (isMusic)"
+put = '''
+subtitle =
+            if (playlist.videoCount < 0) {
+                null
+            } else if (isMusic)'''
+
+[[edit]]
+file = "app/src/main/java/io/github/aedev/flow/ui/screens/playlists/PlaylistDetailViewModel.kt"
+find = "val $NAME = runCatching { YouTubeMusicService.fetchPlaylistDetails($ID) }"
+before = '''
+net.rulla.app.account.AccountPlaylist.read(context, $ID)?.let { (list, videos) ->
+    _uiState.update {
+        it.copy(playlistName = list.name, videos = videos, thumbnailUrl = list.thumbnailUrl, isLoading = false, errorMessage = null)
+    }
+    return
+}
+'''
+
+[[edit]]
+file = "app/src/main/java/io/github/aedev/flow/ui/screens/playlists/PlaylistsScreen.kt"
+find = "accountIds.isEmpty()"
+put = "(accountIds.isEmpty() || !net.rulla.app.account.FlowAccount.MAKES_PLAYLISTS)"

@@ -1,0 +1,17 @@
+why = "The chosen quality fits the screen of the car, and a new installation starts with 720p on Wi-Fi and 480p on mobile data."
+
+[[edit]]
+file = "app/src/main/java/io/github/aedev/flow/data/local/PlayerPreferences.kt"
+find = "VideoQuality.fromString($STORE[DeviceKeys.DEFAULT_QUALITY_WIFI] ?: $ELSE)"
+put = '''
+net.rulla.app.car.limitForCar(
+    VideoQuality.fromString($STORE[DeviceKeys.DEFAULT_QUALITY_WIFI] ?: VideoQuality.Q_720P.label),
+)'''
+
+[[edit]]
+file = "app/src/main/java/io/github/aedev/flow/data/local/PlayerPreferences.kt"
+find = "VideoQuality.fromString($STORE[DeviceKeys.DEFAULT_QUALITY_CELLULAR] ?: $ELSE)"
+put = '''
+net.rulla.app.car.limitForCar(
+    VideoQuality.fromString($STORE[DeviceKeys.DEFAULT_QUALITY_CELLULAR] ?: VideoQuality.Q_480P.label),
+)'''

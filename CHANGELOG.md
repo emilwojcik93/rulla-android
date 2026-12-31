@@ -1,5 +1,12 @@
 # Changes
 
+## 0.4.1
+
+- Flow 3.1.0. Its news are in its release notes, for example full screen cover art, automatic downloads, imports,
+  podcasts and your own Invidious or Piped server.
+- The car link, the sign-in with a code and the settings of this app stay as they are.
+- Not tested in a car.
+
 ## 0.4.0
 
 - Based on the `main` branch of Flow after v3.0.5, not on that release.

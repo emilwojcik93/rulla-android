@@ -1,6 +1,6 @@
 #!/bin/sh
 # SPDX-License-Identifier: GPL-3.0-or-later
-# A new release of Flow: pins it and raises our version. ci/follow.sh TAG COMMIT
+# A new release of Flow: pins it and raises our version. It writes only the files of the version. ci/follow.sh TAG COMMIT
 # TAG and COMMIT come from another project, so each must fit a strict pattern.
 # Exit 0: the files are changed, the new version of this app is the only output. Exit 3: nothing newer. Else: refused.
 set -eu
@@ -19,9 +19,6 @@ old=$(sed -n 's/^version=//p' build.sh)
 ours=${old%.*}.$((${old##*.} + 1))
 was=$(sed -n 's/^commit=//p' ci/flow.version)
 sed -i "s|/commit/$was|/commit/$commit|; s/(version $pinned,/(version $new,/" THIRD-PARTY.md
-# from here on the commit is a release: the notes about "after the release" go
-sed -i 's/, from Flow.s `main` branch after v[0-9.]*, not the release//' THIRD-PARTY.md
-sed -i '/^That commit is on Flow.s `main` branch after v[0-9.]*\. It is not that release\.$/,+1d' README.md
 printf 'tag=%s\ncommit=%s\nversion=%s\n' "$tag" "$commit" "$new" > ci/flow.version
 sed -i "s/^version=$old\$/version=$ours/" build.sh
 sed -i "0,/^## /s/^## /## $ours\n\n- Flow $new. Automatic build. Not tested in a car.\n\n## /" CHANGELOG.md

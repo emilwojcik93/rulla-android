@@ -1,6 +1,6 @@
 #!/bin/sh
 # SPDX-License-Identifier: GPL-3.0-or-later
-# Gets the version of Flow that our patches fit (ci/flow.version): ci/flow.sh FOLDER
+# Gets the version of Flow that our hooks fit (ci/flow.version): ci/flow.sh FOLDER
 set -eu
 dir=${1:?usage: flow.sh FOLDER}
 commit=$(sed -n 's/^commit=//p' "$(cd "$(dirname "$0")" && pwd)/flow.version")
