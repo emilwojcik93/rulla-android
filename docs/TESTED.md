@@ -13,6 +13,15 @@ Version 0.4.1 on Flow 3.1.0: 10673 tests. Three fail because of what this app is
 the store of the sign-in (`build.sh` checks the backup rules), and two tests of `AppLanguageListTest` expect all
 translations. `MusicBrainRankerTest` has one more failure; Flow 3.1.0 without our changes has it too.
 
+## Android phone, with `tests/car.py` as the car over `adb forward`
+
+Version 0.4.1 on mobile data, a public film with an account signed in. No car with an IHU 3.0 saw this version.
+
+- The update from 0.4.0 kept the sign-in, the settings and the launcher entry.
+- The film started 1081 ms after START: 748x420, 30 to 31 pictures a second, sound within 25 ms, no empty buffer.
+- It went on while another app was in front, without a small window.
+- Some seconds after the car went, the film paused and its picture was on the phone again.
+
 ## Android 15 emulator, with `tests/car.py` as the car
 
 Version 0.4.1, with a film and a song on the device: picture and sound reach the pretend car, the film plays on when
