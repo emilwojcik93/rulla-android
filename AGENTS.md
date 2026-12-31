@@ -17,7 +17,7 @@ car app Rulla. `ci/flow.version` names the commit of Flow.
 - `ci/history.sh`: tries `ci/apply.sh` on releases of Flow. `ci/compile.sh FOLDER` compiles a source that has our
   changes. The workflow `history.yml`, started by hand, does both for the newest releases and `main`.
 - `tests/`: PC tests, `car.py` (pretend car), `account/` (library tests), `standin.py` (pretend YouTube).
-- `docs/`: `PROTOCOL.md` (copy), `TESTED.md`. `openspec/specs/`: requirements.
+- `docs/`: `PROTOCOL.md` (copy), `TESTED.md`.
 
 ## Commands
 
