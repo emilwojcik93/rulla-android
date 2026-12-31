@@ -112,3 +112,12 @@ notes of a pre-release name the features that are left out.
 `BackupRulesTest` (it does not know the store `rulla_account`; `build.sh` checks the backup rules) and two tests of
 `AppLanguageListTest` (they expect all translations, this app is English only) fail because of what this app is.
 `MusicBrainRankerTest` (rotation order) also fails on Flow 3.1.0 without our changes.
+
+## Method
+
+- Make small steps, with one check for each. Write the test first where possible, see it fail, then see it pass.
+- Think first and state each assumption. Write the least code. Change only what is necessary.
+- For large work, give the parts to agents with roles (search, build, break, review). Two agents never write to the same files.
+- An agent that did not write the code reviews it.
+- Write all text in English in the style of ASD-STE100: short sentences, active voice, one term for one thing.
+- Use skills and MCP servers where they help.
