@@ -89,7 +89,7 @@ public final class Tests {
 
     /** Starts the server. The port of the server before can take a moment to become free. */
     private static void begin(CarServer server) throws Exception {
-        long end = android.os.SystemClock.elapsedRealtime() + 3000;
+        long end = android.os.SystemClock.elapsedRealtime() + 70000;   // a closed connection holds a port for 60 s
         while (true) {
             try {
                 server.start();

@@ -17,6 +17,9 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 90
     steps:
+      # The tests listen on port 47810. Linux can give this number to an outgoing connection, and then they fail.
+      - name: Keep the port of the tests free
+        run: sudo sysctl -w net.ipv4.ip_local_reserved_ports=47810
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
