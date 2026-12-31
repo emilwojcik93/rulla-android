@@ -1,0 +1,30 @@
+diff --git a/app/src/main/java/io/github/aedev/flow/ui/screens/playlists/PlaylistDetailViewModel.kt b/app/src/main/java/io/github/aedev/flow/ui/screens/playlists/PlaylistDetailViewModel.kt
+index 5c5fe88..e6261b5 100644
+--- a/app/src/main/java/io/github/aedev/flow/ui/screens/playlists/PlaylistDetailViewModel.kt
++++ b/app/src/main/java/io/github/aedev/flow/ui/screens/playlists/PlaylistDetailViewModel.kt
+@@ -501,6 +501,12 @@ class PlaylistDetailViewModel
+                 return
+             }
+ 
++            val own = net.rulla.app.account.AccountPlaylist.read(context, playlistId)
++            if (own != null) {
++                showAccountPlaylist(own.first, own.second)
++                return
++            }
++
+             val musicDetails = runCatching { YouTubeMusicService.fetchPlaylistDetails(playlistId) }.getOrNull()
+             if (musicDetails != null) {
+                 _uiState.update {
+@@ -537,6 +543,12 @@ class PlaylistDetailViewModel
+             }
+         }
+ 
++        private fun showAccountPlaylist(list: PlaylistInfo, videos: List<Video>) {
++            _uiState.update {
++                it.copy(playlistName = list.name, videos = videos, thumbnailUrl = list.thumbnailUrl, isLoading = false, errorMessage = null)
++            }
++        }
++
+         private fun showOffline(offline: OfflineCollection) {
+             _uiState.update {
+                 it.copy(

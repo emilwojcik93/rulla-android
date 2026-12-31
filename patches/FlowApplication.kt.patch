@@ -1,0 +1,13 @@
+diff --git a/app/src/main/java/io/github/aedev/flow/FlowApplication.kt b/app/src/main/java/io/github/aedev/flow/FlowApplication.kt
+index 1f0c2d0..df3f1c1 100644
+--- a/app/src/main/java/io/github/aedev/flow/FlowApplication.kt
++++ b/app/src/main/java/io/github/aedev/flow/FlowApplication.kt
+@@ -180,6 +180,8 @@ class FlowApplication :
+     override fun onCreate() {
+         ProfileWebView.applySuffix(this)
+         super.onCreate()
++        net.rulla.app.car.Car.init(this)
++        net.rulla.app.account.SubscriptionSync.start(this)
+         // A sheet re-anchored mid-animation (a menu that became shorter than half the window) throws
+         // AnchoredDraggableUninitializedException with this on; off, M3 places it a frame later (#2065).
+         ComposeMaterial3Flags.isAnchoredDraggableComponentsStrictOffsetCheckEnabled = false

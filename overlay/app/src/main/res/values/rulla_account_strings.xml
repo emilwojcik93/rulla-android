@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="rulla_account_title">YouTube account</string>
+    <string name="rulla_account_warning">This app is not an app of YouTube. YouTube can limit or close an account that is used in such an app. The safe way is a second account that you can lose.</string>
+    <string name="rulla_account_sign_in">Sign in with a code</string>
+    <string name="rulla_account_code_is">Type this code on the page of Google:</string>
+    <string name="rulla_account_copy_open">Copy the code and open the page</string>
+    <string name="rulla_account_waiting">Waiting for you to confirm the code. You can leave this screen.</string>
+    <string name="rulla_account_cancel">Cancel</string>
+    <string name="rulla_account_no_code">No code. Check the network and try again.</string>
+    <string name="rulla_account_denied">The sign-in was refused on the page of Google.</string>
+    <string name="rulla_account_expired">The code is too old. Ask for a new one.</string>
+    <string name="rulla_account_failed">The sign-in failed. Try again.</string>
+    <string name="rulla_account_signed_in">Signed in</string>
+    <string name="rulla_account_sign_out">Sign out</string>
+    <string name="rulla_account_not_taken_back">The phone is signed out, but Google did not confirm it. Remove the access yourself: Google account, Security, Your connections to third-party apps, then remove “YouTube on TV”.</string>
+    <string name="rulla_account_open_google">Open the Google account</string>
+    <string name="rulla_account_no_name">The name of the account did not load.</string>
+    <string name="rulla_account_home">Your YouTube account</string>
+    <string name="rulla_account_list_failed">The list of the account did not load.</string>
+    <string name="rulla_account_change_failed">YouTube did not take the change.</string>
+    <string name="rulla_account_gone">The account is signed out. Sign in again.</string>
+    <string name="rulla_account_history_fixed">The app can not change the YouTube history.</string>
+    <string name="rulla_account_playlist_fixed">The app can not change this playlist on YouTube.</string>
+    <string name="rulla_account_private">Private</string>
+    <string name="rulla_short_signed_in">Signed in</string>
+    <string name="rulla_short_signed_out">Not signed in</string>
+    <string name="rulla_subscriptions_row">Subscriptions of the account</string>
+    <string name="rulla_subscriptions_never">Tap to load</string>
+    <string name="rulla_subscriptions_loading">Loading…</string>
+    <string name="rulla_subscriptions_failed">The list did not load</string>
+    <string name="rulla_subscriptions_none">YouTube gave none</string>
+    <string name="rulla_subscriptions_added">Added %1$d, %2$s</string>
+    <string name="rulla_subscriptions_just_now">just now</string>
+    <string name="rulla_subscriptions_fetch">Get from the account</string>
+    <string name="rulla_account_home_row">Home page</string>
+    <string name="rulla_home_account">From the YouTube account</string>
+    <string name="rulla_home_app">Suggested in the app</string>
+    <string name="rulla_subscriptions_partial">only channels of new videos</string>
+</resources>

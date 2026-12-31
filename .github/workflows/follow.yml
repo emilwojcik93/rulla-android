@@ -1,0 +1,169 @@
+# Each day: a new stable release of Flow? Pin it, apply the patches, build and test. Good: commit, tag and start
+# release.yml for a pre-release. Not good: one issue. A tag of the version in the sources without a release is
+# started again. A success closes the issue. The job that runs code of Flow has no secret and no write permission.
+name: follow
+on:
+  schedule:
+    - cron: "17 4 * * *"
+  workflow_dispatch:
+permissions: {}
+concurrency:
+  group: follow
+jobs:
+  # The release of the version in the sources: a tag without a release means that release.yml failed or never ran.
+  missing:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      actions: write
+    outputs:
+      tag: ${{ steps.check.outputs.tag }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - name: Start a missing release again
+        id: check
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          tag="v$(sed -n 's/^version=//p' build.sh)"
+          [[ $tag =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]] || { echo "Unexpected version"; exit 1; }
+          git rev-parse -q --verify "refs/tags/$tag" > /dev/null || exit 0      # a person has not tagged it yet
+          # a draft is a release that stopped half way
+          [ "$(gh release view "$tag" --repo "$GITHUB_REPOSITORY" --json isDraft --jq .isDraft 2> /dev/null)" = false ] && exit 0
+          running=$(gh run list --repo "$GITHUB_REPOSITORY" --workflow release.yml --branch "$tag" --limit 5 \
+              --json status --jq '[.[] | select(.status != "completed")] | length')
+          [ "$running" = 0 ] || exit 0
+          gh workflow run release.yml --repo "$GITHUB_REPOSITORY" --ref "$tag"
+          echo "tag=$tag" >> "$GITHUB_OUTPUT"
+
+  build:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    permissions:
+      contents: read
+      issues: read
+    outputs:
+      tag: ${{ steps.pin.outputs.tag }}
+      new: ${{ steps.pin.outputs.new }}
+      commit: ${{ steps.pin.outputs.commit }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: The newest stable release of Flow
+        id: pin
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          tag=$(gh api repos/Flow-Tube/Flow/releases/latest --jq .tag_name)
+          [[ $tag =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]] || { echo "not a release tag"; exit 1; }
+          commit=$(gh api "repos/Flow-Tube/Flow/commits/$tag" --jq .sha)
+          code=0
+          ci/follow.sh "$tag" "$commit" || code=$?
+          [ "$code" = 3 ] && { echo new=no >> "$GITHUB_OUTPUT"; exit 0; }
+          [ "$code" = 0 ] || exit "$code"
+          # an open issue for this release and this state of our repository: the same result would come again
+          if gh issue list --repo "$GITHUB_REPOSITORY" --author app/github-actions --state open --json title,body \
+              --jq '.[].body' | grep -qF "Flow $tag, commit $GITHUB_SHA"; then
+              echo "the open issue has this result"; exit 0
+          fi
+          printf 'tag=%s\ncommit=%s\n' "$tag" "$commit" >> "$GITHUB_OUTPUT"
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        if: steps.pin.outputs.tag
+        with:
+          distribution: temurin
+          java-version: "21"
+      - name: Tests and build
+        if: steps.pin.outputs.tag
+        shell: bash
+        run: |
+          {
+              yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "platforms;android-37.1" > /dev/null || true
+              sh tests/run.sh && ci/flow.sh flow && sh tests/account/build.sh "$PWD/flow" && sh build.sh "$PWD/flow"
+          } 2>&1 | tee "$RUNNER_TEMP/build.log"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: failure()
+        with:
+          name: follow-log
+          path: ${{ runner.temp }}/build.log
+          if-no-files-found: ignore
+          retention-days: 14
+
+  publish:
+    needs: build
+    if: needs.build.outputs.tag
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: write
+      actions: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Commit, tag and start the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ needs.build.outputs.tag }}
+          COMMIT: ${{ needs.build.outputs.commit }}
+        run: |
+          ours=$(ci/follow.sh "$TAG" "$COMMIT")
+          git config user.name emilwojcik93
+          git config user.email 34631176+emilwojcik93@users.noreply.github.com
+          git commit -qam "build: Flow ${TAG#v}, version $ours"
+          git tag "v$ours"
+          git push --atomic origin HEAD:main "v$ours"
+          gh workflow run release.yml --repo "$GITHUB_REPOSITORY" --ref "v$ours" -f "flow=$TAG"
+
+  issue:
+    needs: [build, missing, publish]
+    if: always() && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      issues: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      TAG: ${{ needs.build.outputs.tag }}
+      MISSING: ${{ needs.missing.outputs.tag }}
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        if: needs.build.result == 'failure'
+        continue-on-error: true
+        with:
+          name: follow-log
+      - name: One issue while something does not work, closed after a success
+        env:
+          BROKEN: ${{ needs.build.result == 'failure' || needs.publish.result == 'failure' || needs.missing.result == 'failure' }}
+          GOOD: ${{ needs.build.outputs.new == 'no' && needs.missing.result == 'success' && needs.missing.outputs.tag == '' }}
+        run: |
+          title="New release of Flow"
+          # Only an issue that this workflow made: a person can open one with the same title.
+          number=$(gh issue list --repo "$GITHUB_REPOSITORY" --author app/github-actions --state open --limit 500 \
+              --json number,title | jq -r --arg t "$title" 'map(select(.title == $t)) | .[0].number // empty')
+          if [ "$BROKEN" != true ] && [ -z "$MISSING" ]; then
+              if [ "$GOOD" = true ] && [ -n "$number" ]; then
+                  gh issue close "$number" --repo "$GITHUB_REPOSITORY" --comment "It works now."
+              fi
+              exit 0
+          fi
+          { if [ -n "$MISSING" ]; then
+                printf 'There was no release for %s. release.yml was started again.\n' "$MISSING"
+            fi
+            if [ "$BROKEN" = true ]; then
+                printf 'Flow %s, commit %s: the automatic update did not work.\n' "$TAG" "$GITHUB_SHA"
+            fi
+            printf 'Run: %s/%s/actions/runs/%s\n' "$GITHUB_SERVER_URL" "$GITHUB_REPOSITORY" "$GITHUB_RUN_ID"
+            # Lines of a log: show them as text, and mention nobody. The limit of an issue is 65536 characters.
+            if [ -f build.log ]; then
+                printf '\n~~~~~~\n'; tail -n 60 build.log | tr -d '~@' | head -c 50000; printf '~~~~~~\n'
+            fi; } > body.md
+          if [ -n "$number" ]; then
+              gh issue edit "$number" --repo "$GITHUB_REPOSITORY" --body-file body.md
+          else
+              gh issue create --repo "$GITHUB_REPOSITORY" --title "$title" --body-file body.md
+          fi

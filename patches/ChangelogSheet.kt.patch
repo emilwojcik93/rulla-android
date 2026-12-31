@@ -1,0 +1,13 @@
+diff --git a/app/src/main/java/io/github/aedev/flow/ui/screens/settings/about/ChangelogSheet.kt b/app/src/main/java/io/github/aedev/flow/ui/screens/settings/about/ChangelogSheet.kt
+index 787e780..980efe7 100644
+--- a/app/src/main/java/io/github/aedev/flow/ui/screens/settings/about/ChangelogSheet.kt
++++ b/app/src/main/java/io/github/aedev/flow/ui/screens/settings/about/ChangelogSheet.kt
+@@ -97,7 +97,7 @@ internal fun ChangelogSheet(onDismiss: () -> Unit) {
+     val releases by produceState<List<ChangelogRelease>?>(null) {
+         value = withContext(Dispatchers.IO) { loadChangelogs(context) }
+     }
+-    val installed = remember { versionOf(BuildConfig.VERSION_NAME.substringBefore('-')) }
++    val installed = remember { versionOf(BuildConfig.FLOW_VERSION) }
+     var expanded by rememberSaveable { mutableStateOf<List<String>?>(null) }
+ 
+     ModalBottomSheet(

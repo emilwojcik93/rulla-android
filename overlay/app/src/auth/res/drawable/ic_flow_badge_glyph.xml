@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- In place of Flow's badge: the mark of Rulla (glyph), in the frame of that badge so that the app can tint it. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="48dp"
+    android:height="36dp"
+    android:viewportWidth="31.68"
+    android:viewportHeight="24">
+    <group android:translateX="3.84">
+        <path
+            android:fillColor="#FFFFFFFF"
+            android:pathData="M8.64 3.94L17.28 9.12L8.64 14.3Z M9.36 15.72a2.52 2.52 0 1 0 0.01 0Z M9.36 16.92a1.32 1.32 0 1 1 -0.01 0Z M13.2 19.44H18.24V20.64H13.2Z" />
+    </group>
+</vector>

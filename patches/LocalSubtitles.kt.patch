@@ -1,0 +1,13 @@
+diff --git a/app/src/main/java/io/github/aedev/flow/data/localmedia/LocalSubtitles.kt b/app/src/main/java/io/github/aedev/flow/data/localmedia/LocalSubtitles.kt
+index 5e2e7a3..f7bd819 100644
+--- a/app/src/main/java/io/github/aedev/flow/data/localmedia/LocalSubtitles.kt
++++ b/app/src/main/java/io/github/aedev/flow/data/localmedia/LocalSubtitles.kt
+@@ -149,7 +149,7 @@ class LocalSubtitles
+                     }
+ 
+                     else -> {
+-                        val text = decodeTextFile(bytes) { legacyTextCharset(Locale.getDefault()) }
++                        val text = decodeTextFile(bytes) { legacyTextCharset(io.github.aedev.flow.utils.AppLanguageManager.phoneLocale) }
+                         val copy =
+                             File(
+                                 File(context.cacheDir, CACHE_DIR).apply { mkdirs() },

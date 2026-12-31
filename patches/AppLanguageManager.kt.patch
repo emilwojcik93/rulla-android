@@ -1,0 +1,55 @@
+diff --git a/app/src/main/java/io/github/aedev/flow/utils/AppLanguageManager.kt b/app/src/main/java/io/github/aedev/flow/utils/AppLanguageManager.kt
+index e43ca48..a465cb6 100644
+--- a/app/src/main/java/io/github/aedev/flow/utils/AppLanguageManager.kt
++++ b/app/src/main/java/io/github/aedev/flow/utils/AppLanguageManager.kt
+@@ -72,24 +72,26 @@ object AppLanguageManager {
+     }
+ 
+     /**
+-     * The language to start with. On Android 13+ a choice made in Settings › App languages wins and is
+-     * saved here; a choice saved before the system kept one is handed over to it once.
++     * The phone's language, for what follows the person and not the interface: subtitles, the charset of their
++     * files, the languages that they read.
++     */
++    @Volatile
++    var phoneLocale: Locale = Locale.getDefault()
++        private set
++
++    /**
++     * Rulla: the language to start with is always English, with the country of the phone, so that numbers and
++     * dates are English too and the country stays. On Android 13+ the system keeps it as the per-app language.
+      */
+     fun resolveLanguageTag(context: Context): String {
+-        val stored = loadSelectedLanguageTag(context)
+-        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU) return stored.also { applied.value = normalizeLanguageTag(it) }
+-        val prefs = context.getSharedPreferences(PREFS_FILE, Context.MODE_PRIVATE)
+-        val resolution =
+-            resolveAgainstSystem(
+-                stored = normalizeLanguageTag(stored),
+-                system = systemLanguageTag(context),
+-                handedOver = prefs.getBoolean(HANDED_OVER_KEY, false),
+-            )
+-        if (resolution.pushToSystem) setSystemLanguageTag(context, resolution.tag)
+-        if (!prefs.getBoolean(HANDED_OVER_KEY, false)) prefs.edit().putBoolean(HANDED_OVER_KEY, true).apply()
+-        if (resolution.tag != stored) saveLanguageTag(context, resolution.tag)
+-        applied.value = resolution.tag
+-        return resolution.tag
++        val country = deviceLocale(context).country
++        val tag = if (country.length == 2) "en-$country" else "en"
++        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU && systemLanguageTag(context) != tag) {
++            setSystemLanguageTag(context, tag)
++        }
++        if (loadSelectedLanguageTag(context) != tag) saveLanguageTag(context, tag)
++        applied.value = tag
++        return tag
+     }
+ 
+     internal data class LanguageResolution(
+@@ -136,6 +138,7 @@ object AppLanguageManager {
+         base: Context,
+         selectedTag: String,
+     ): Context {
++        phoneLocale = deviceLocale(base)
+         val normalizedTag = normalizeLanguageTag(selectedTag)
+         val locale = resolveLocale(base, normalizedTag)
+         Locale.setDefault(locale)

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- In place of Flow's: the mark of Rulla in one colour, the glyph cut out of the square. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:fillType="evenOdd"
+        android:pathData="M5.28 0.48H18.72C21.37 0.48 23.52 2.63 23.52 5.28V18.72C23.52 21.37 21.37 23.52 18.72 23.52H5.28C2.63 23.52 0.48 21.37 0.48 18.72V5.28C0.48 2.63 2.63 0.48 5.28 0.48Z M8.64 3.94L17.28 9.12L8.64 14.3Z M9.36 15.72a2.52 2.52 0 1 0 0.01 0Z M9.36 16.92a1.32 1.32 0 1 1 -0.01 0Z M13.2 19.44H18.24V20.64H13.2Z" />
+</vector>

@@ -1,0 +1,15 @@
+diff --git a/app/src/main/java/io/github/aedev/flow/ui/screens/playlists/PlaylistCompactRow.kt b/app/src/main/java/io/github/aedev/flow/ui/screens/playlists/PlaylistCompactRow.kt
+index 8b530ea..2cc6fe1 100644
+--- a/app/src/main/java/io/github/aedev/flow/ui/screens/playlists/PlaylistCompactRow.kt
++++ b/app/src/main/java/io/github/aedev/flow/ui/screens/playlists/PlaylistCompactRow.kt
+@@ -49,7 +49,9 @@ internal fun PlaylistCompactRow(
+     MediaRow(
+         title = playlist.name,
+         subtitle =
+-            if (isMusic) {
++            if (playlist.videoCount < 0) {
++                null
++            } else if (isMusic) {
+                 stringResource(R.string.tracks_count_template, playlist.videoCount)
+             } else {
+                 pluralStringResource(R.plurals.videos_count_template, playlist.videoCount, playlist.videoCount)

@@ -1,0 +1,58 @@
+# Runs the tests and builds the app. It has no secret: the APK gets a key that the run makes itself, so it does not
+# update an installed app. release.yml calls this workflow and signs the APK.
+name: build
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_call:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: build-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        with:
+          distribution: temurin
+          java-version: "21"
+      - name: The tag is the version
+        if: startsWith(github.ref, 'refs/tags/v')
+        run: grep -qx "version=${GITHUB_REF_NAME#v}" build.sh
+      - name: Android platform
+        run: yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "platforms;android-37.1" > /dev/null
+      # not in a run of a tag: a cache could carry changed files into a release
+      - name: Cache of Gradle
+        if: ${{ !startsWith(github.ref, 'refs/tags/') }}
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: |
+            ~/.gradle/caches
+            ~/.gradle/wrapper
+          key: gradle-${{ hashFiles('ci/flow.version', 'patches/**', 'overlay/**') }}
+          restore-keys: gradle-
+      - name: Tests
+        run: sh tests/run.sh
+      - name: Source of Flow
+        run: ci/flow.sh flow
+      - uses: gradle/actions/wrapper-validation@e8fca55a592a1b6a1217db26eec54c8faaf5aceb # v6.5.0
+      - name: Tests of the account
+        run: sh tests/account/build.sh "$PWD/flow"
+      - name: Build
+        run: sh build.sh "$PWD/flow"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: rulla-android
+          path: |
+            dist/*.apk
+            dist/*-symbols.zip
+          if-no-files-found: error
+          retention-days: 14

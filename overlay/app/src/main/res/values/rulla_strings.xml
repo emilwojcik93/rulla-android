@@ -1,0 +1,150 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="rulla_title">Car</string>
+    <string name="rulla_link">Car link</string>
+    <string name="rulla_link_note">The phone waits for a car on USB tethering or on its own hotspot.</string>
+    <string name="rulla_driving">Use while driving</string>
+    <string name="rulla_driving_note">When the car moves, the picture goes away, and the sound goes on.</string>
+    <string name="rulla_passenger">The picture is for the passenger. The driver must not watch.</string>
+    <string name="rulla_understood">I understand</string>
+    <string name="rulla_quality">Quality</string>
+    <string name="rulla_delay">Delay of the picture</string>
+    <string name="rulla_automatic">Automatic</string>
+    <string name="rulla_cars">Allowed cars</string>
+    <string name="rulla_cars_forget">Tap a car to forget it</string>
+    <string name="rulla_cars_none">No car is allowed yet.</string>
+    <string name="rulla_log">Log</string>
+    <string name="rulla_statistics_line">%1$d pictures/s, %2$d kbit/s, %3$d pictures and %4$d ms of sound dropped. Car: %5$s shown, round trip %6$s ms.</string>
+    <string name="rulla_plays">Plays in the car</string>
+    <string name="rulla_ask_title">Allow the car?</string>
+    <string name="rulla_ask_text">\"%1$s\" wants to show the picture of this app.</string>
+    <string name="rulla_ask_open">Open to answer.</string>
+    <string name="rulla_allow">Allow</string>
+    <string name="rulla_deny">Do not allow</string>
+    <string name="rulla_name">Car</string>
+    <string name="rulla_waiting">Waiting for a car</string>
+    <string name="rulla_connected">A car is connected</string>
+    <string name="rulla_stop">Switch off</string>
+    <string name="rulla_port_taken">Another app uses port 47810.</string>
+    <string name="rulla_metrics">Numbers in the log of the car</string>
+    <string name="rulla_background">Sound goes on when the tile is hidden</string>
+    <string name="rulla_group_picture">Picture</string>
+    <string name="rulla_group_around">Around the film</string>
+    <string name="rulla_group_subtitles">Subtitles in the car</string>
+    <string name="rulla_group_controls">Controls</string>
+    <string name="rulla_group_sound">Sound</string>
+    <string name="rulla_group_other">More</string>
+    <string name="rulla_around">Around the film</string>
+    <string name="rulla_light">Brightness</string>
+    <string name="rulla_sub_size">Size</string>
+    <string name="rulla_sub_colour">Colour</string>
+    <string name="rulla_sub_edge">Edge</string>
+    <string name="rulla_sub_back">Box</string>
+    <string name="rulla_sub_place">Place</string>
+    <string name="rulla_sub_flow">Language and delay of the subtitles</string>
+    <string name="rulla_sub_flow_note">The car shows the subtitles that the player chose. Choose the track and the delay in the settings of the player.</string>
+    <string name="rulla_controls_time">Controls stay</string>
+    <string name="rulla_buttons">Next and previous buttons of the car</string>
+    <string-array name="rulla_around_names">
+        <item>Black</item>
+        <item>Ambient light</item>
+        <item>Blurred film</item>
+        <item>Blurred thumbnail</item>
+        <item>Theme colour</item>
+    </string-array>
+    <string-array name="rulla_light_names">
+        <item>20 %</item>
+        <item>40 %</item>
+        <item>60 %</item>
+        <item>80 %</item>
+        <item>100 %</item>
+    </string-array>
+    <string-array name="rulla_sub_size_names">
+        <item>Small</item>
+        <item>Normal</item>
+        <item>Large</item>
+        <item>Very large</item>
+    </string-array>
+    <string-array name="rulla_sub_colour_names">
+        <item>White</item>
+        <item>Yellow</item>
+        <item>Cyan</item>
+        <item>Green</item>
+    </string-array>
+    <string-array name="rulla_sub_edge_names">
+        <item>None</item>
+        <item>Outline</item>
+        <item>Shadow</item>
+    </string-array>
+    <string-array name="rulla_sub_back_names">
+        <item>None</item>
+        <item>See-through box</item>
+        <item>Dark box</item>
+    </string-array>
+    <string-array name="rulla_sub_place_names">
+        <item>Under the film</item>
+        <item>Above the film</item>
+    </string-array>
+    <string name="rulla_fit_small">Film in the small window of the car</string>
+    <string-array name="rulla_fit_small_names">
+        <item>Whole, bars at the sides</item>
+        <item>Fills the window, stretched a little</item>
+        <item>Stretched over the whole window</item>
+    </string-array>
+    <string-array name="rulla_controls_time_names">
+        <item>3 s</item>
+        <item>5 s</item>
+        <item>10 s</item>
+    </string-array>
+    <string-array name="rulla_buttons_names">
+        <item>Another film</item>
+        <item>Another chapter</item>
+        <item>30 s forward, 10 s back</item>
+    </string-array>
+    <string name="rulla_source">Quality of the source in the car</string>
+    <string-array name="rulla_source_names">
+        <item>At most 720p</item>
+        <item>At most 480p</item>
+        <item>As set in Flow</item>
+    </string-array>
+    <string name="rulla_group_link">Connection</string>
+    <string name="rulla_status_off">Not connected</string>
+    <string name="rulla_status_off_note">The connection with the car is off.</string>
+    <string name="rulla_status_usb">Connected over USB</string>
+    <string name="rulla_status_hotspot">Connected over the hotspot</string>
+    <string name="rulla_status_film">%1$d×%2$d, %3$d pictures a second</string>
+    <string name="rulla_status_idle">No film goes to the car.</string>
+    <string name="rulla_numbers">Live numbers</string>
+    <string name="rulla_numbers_none">They show while a film goes to the car.</string>
+    <string name="rulla_short_off">Off</string>
+    <string name="rulla_based_on">based on Flow %1$s</string>
+    <string name="rulla_sub_flow_where">Settings of the player</string>
+    <string name="rulla_driving_on_note">The picture stays while the car moves.</string>
+    <string name="rulla_link_off_note">Off: the phone does not wait for a car.</string>
+    <string name="rulla_developer">For developers</string>
+    <string name="rulla_log_server">Log server</string>
+    <string name="rulla_log_server_note">The log of this app goes to your own server.</string>
+    <string name="rulla_log_address">Server address</string>
+    <string name="rulla_log_address_none">Not set, for example log.example.com</string>
+    <string name="rulla_log_token">Token</string>
+    <string name="rulla_log_token_set">Set. It is not shown again.</string>
+    <string name="rulla_log_token_none">Not set</string>
+    <string name="rulla_log_test">Test connection</string>
+    <string name="rulla_log_testing">Testing…</string>
+    <string name="rulla_log_detail">Detailed log</string>
+    <string name="rulla_log_detail_note">More numbers each second, here and in the car.</string>
+    <string name="rulla_log_copy">Copy log</string>
+    <string name="rulla_log_copied">The log is copied.</string>
+    <string name="rulla_log_incomplete">Enter the server address and the token</string>
+    <string name="rulla_log_waiting">Waiting for the first line to be sent</string>
+    <string name="rulla_log_sent_now">Sent %1$s, just now</string>
+    <string name="rulla_log_sent">Sent %1$s, %2$d min ago</string>
+    <string name="rulla_log_bad_token">The server does not accept the token</string>
+    <string name="rulla_log_bad_cert">The certificate of the server is not good</string>
+    <string name="rulla_log_no_network">No network, %1$s waiting</string>
+    <string name="rulla_log_no_server">The server does not answer, %1$s waiting</string>
+    <string name="rulla_log_server_error">The server answers with error %1$d, %2$s waiting</string>
+    <string name="rulla_log_check_ok">It works</string>
+    <string name="rulla_log_check_no_network">No network</string>
+    <string name="rulla_log_check_no_server">There is no such server, or it is not a log server</string>
+</resources>

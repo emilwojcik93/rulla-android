@@ -1,0 +1,7 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="net.rulla.focus">
+    <uses-sdk android:minSdkVersion="26" android:targetSdkVersion="33" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <application android:hasCode="true" android:label="Focus taker">
+        <service android:name=".Taker" android:exported="true" />
+    </application>
+</manifest>

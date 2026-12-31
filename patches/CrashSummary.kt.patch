@@ -1,0 +1,13 @@
+diff --git a/app/src/main/java/io/github/aedev/flow/ui/screens/crash/CrashSummary.kt b/app/src/main/java/io/github/aedev/flow/ui/screens/crash/CrashSummary.kt
+index c528555..86ecd0c 100644
+--- a/app/src/main/java/io/github/aedev/flow/ui/screens/crash/CrashSummary.kt
++++ b/app/src/main/java/io/github/aedev/flow/ui/screens/crash/CrashSummary.kt
+@@ -4,7 +4,7 @@ import java.net.URLEncoder
+ import java.time.LocalDateTime
+ import java.time.format.DateTimeFormatter
+ 
+-private const val NEW_ISSUE_URL = "https://github.com/Flow-Tube/Flow/issues/new"
++private const val NEW_ISSUE_URL = "https://github.com/emilwojcik93/rulla-android/issues/new"
+ private const val APP_PACKAGE = "io.github.aedev.flow"
+ private const val MAX_URL_LOG_CHARS = 1_500
+ private const val MAX_URL_ACTUAL_CHARS = 300

@@ -1,0 +1,12 @@
+diff --git a/app/src/main/java/io/github/aedev/flow/player/factory/PlayerFactory.kt b/app/src/main/java/io/github/aedev/flow/player/factory/PlayerFactory.kt
+index 677e192..e6646aa 100644
+--- a/app/src/main/java/io/github/aedev/flow/player/factory/PlayerFactory.kt
++++ b/app/src/main/java/io/github/aedev/flow/player/factory/PlayerFactory.kt
+@@ -149,6 +149,7 @@ class PlayerFactory {
+         speedHold: SpeedHold = SpeedHold(),
+     ): DefaultRenderersFactory =
+         CustomRenderersFactory(context, audioProcessors, subtitleDelay, speedHold)
++            .also { it.car = true }
+             .setExtensionRendererMode(DefaultRenderersFactory.EXTENSION_RENDERER_MODE_ON)
+             .setEnableDecoderFallback(true)
+ 

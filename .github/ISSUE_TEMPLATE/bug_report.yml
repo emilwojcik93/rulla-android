@@ -1,0 +1,32 @@
+# The page "crash" of the app opens this form with the fields filled in (CrashSummary.kt of Flow).
+name: Bug
+description: The app does something wrong or closes
+body:
+  - type: markdown
+    attributes:
+      value: This page is public. Delete all personal data from the text before you send it.
+  - type: input
+    id: app-version
+    attributes: { label: Version of the app }
+  - type: input
+    id: android-version
+    attributes: { label: Android version }
+  - type: input
+    id: device
+    attributes: { label: Phone, description: You can leave this empty. }
+  - type: textarea
+    id: steps
+    attributes: { label: "What did you do?" }
+    validations: { required: true }
+  - type: textarea
+    id: expected
+    attributes: { label: "What did you expect?" }
+  - type: textarea
+    id: actual
+    attributes: { label: "What happened?" }
+  - type: textarea
+    id: context
+    attributes: { label: Before the crash }
+  - type: textarea
+    id: logs
+    attributes: { label: Log, render: text }

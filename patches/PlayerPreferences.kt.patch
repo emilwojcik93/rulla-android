@@ -1,0 +1,34 @@
+diff --git a/app/src/main/java/io/github/aedev/flow/data/local/PlayerPreferences.kt b/app/src/main/java/io/github/aedev/flow/data/local/PlayerPreferences.kt
+index f31f3f0..0774da4 100644
+--- a/app/src/main/java/io/github/aedev/flow/data/local/PlayerPreferences.kt
++++ b/app/src/main/java/io/github/aedev/flow/data/local/PlayerPreferences.kt
+@@ -2543,7 +2543,8 @@ class PlayerPreferences(
+     val trendingRegion: Flow<String> =
+         context.devicePreferencesDataStore.data
+             .map { preferences ->
+-                preferences[DeviceKeys.TRENDING_REGION] ?: "US"
++                // never chosen: the country of the phone
++                preferences[DeviceKeys.TRENDING_REGION] ?: net.rulla.app.Region.ofPhone(context)
+             }
+ 
+     suspend fun setTrendingRegion(region: String) {
+@@ -2616,13 +2617,17 @@ class PlayerPreferences(
+     val defaultQualityWifi: Flow<VideoQuality> =
+         context.devicePreferencesDataStore.data
+             .map { preferences ->
+-                VideoQuality.fromString(preferences[DeviceKeys.DEFAULT_QUALITY_WIFI] ?: VideoQuality.AUTO.label)
++                net.rulla.app.car.limitForCar(
++                    VideoQuality.fromString(preferences[DeviceKeys.DEFAULT_QUALITY_WIFI] ?: VideoQuality.Q_720P.label),
++                )
+             }
+ 
+     val defaultQualityCellular: Flow<VideoQuality> =
+         context.devicePreferencesDataStore.data
+             .map { preferences ->
+-                VideoQuality.fromString(preferences[DeviceKeys.DEFAULT_QUALITY_CELLULAR] ?: VideoQuality.AUTO.label)
++                net.rulla.app.car.limitForCar(
++                    VideoQuality.fromString(preferences[DeviceKeys.DEFAULT_QUALITY_CELLULAR] ?: VideoQuality.Q_480P.label),
++                )
+             }
+ 
+     /** Playback keeps to 30 fps streams where a video has them; see FrameRateLimit. */

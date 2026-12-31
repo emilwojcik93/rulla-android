@@ -1,0 +1,36 @@
+diff --git a/app/src/main/java/io/github/aedev/flow/player/EnhancedPlayerManager.kt b/app/src/main/java/io/github/aedev/flow/player/EnhancedPlayerManager.kt
+index 7f0c36c..6c00db7 100644
+--- a/app/src/main/java/io/github/aedev/flow/player/EnhancedPlayerManager.kt
++++ b/app/src/main/java/io/github/aedev/flow/player/EnhancedPlayerManager.kt
+@@ -3523,8 +3523,11 @@ class EnhancedPlayerManager private constructor() {
+     }
+ 
+     /** Shows the track whose option has [url], or turns captions off for null. */
+-    fun selectSubtitle(url: String?) {
+-        subtitleTracks.select(url)
++    fun selectSubtitle(
++        url: String?,
++        keep: Boolean = true,
++    ) {
++        subtitleTracks.select(url, keep)
+         Log.d(TAG, "Subtitle selected: ${subtitleTracks.selected?.label}")
+         publishSubtitles()
+         applySubtitleTrackSelection()
+@@ -3841,6 +3844,8 @@ class EnhancedPlayerManager private constructor() {
+     }
+ 
+     private fun enterAudioOnly(p: ExoPlayer) {
++        // A car shows the picture while the phone is in the pocket. "Sound only", chosen by hand, still counts.
++        if (net.rulla.app.car.Car.takes() && !audioOnlyMode.held) return
+         audioOnlyMode.enter()
+         setVideoTracksDisabled(true)
+         p.setWakeMode(
+@@ -3862,7 +3867,7 @@ class EnhancedPlayerManager private constructor() {
+                 outputIsSurfaceView = videoOutputIsSurfaceView,
+                 isDisplayInteractive = displayInteractive,
+                 isSurfaceValid = surfaceValid,
+-            )
++            ) || net.rulla.app.car.Car.takes()
+         if (!audioOnlyMode.restore(canRestore)) {
+             autoNextLog(
+                 "restoreVideoOutput deferred held=${audioOnlyMode.held} interactive=$displayInteractive surfaceValid=$surfaceValid",

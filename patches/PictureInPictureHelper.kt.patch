@@ -1,0 +1,22 @@
+diff --git a/app/src/main/java/io/github/aedev/flow/player/PictureInPictureHelper.kt b/app/src/main/java/io/github/aedev/flow/player/PictureInPictureHelper.kt
+index 17e6ec4..31c0564 100644
+--- a/app/src/main/java/io/github/aedev/flow/player/PictureInPictureHelper.kt
++++ b/app/src/main/java/io/github/aedev/flow/player/PictureInPictureHelper.kt
+@@ -196,6 +196,8 @@ object PictureInPictureHelper {
+         offerBackground: Boolean = false,
+     ): Boolean {
+         if (!isPipSupported(activity)) return false
++        // no small window while the picture is in the car
++        if (net.rulla.app.car.Car.takes()) return false
+ 
+         return try {
+             val params =
+@@ -350,7 +352,7 @@ object PictureInPictureHelper {
+             ?.let { builder.setSourceRectHint(android.graphics.Rect(it.left, it.top, it.right, it.bottom)) }
+ 
+         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+-            builder.setAutoEnterEnabled(autoEnterEnabled)
++            builder.setAutoEnterEnabled(autoEnterEnabled && !net.rulla.app.car.Car.takes())
+             // The documented setting for video. With false the window crossfades snapshots, and the
+             // live picture froze for up to 0.6 s after entering in an A/B on the API 37 emulator.
+             builder.setSeamlessResizeEnabled(true)

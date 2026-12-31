@@ -1,0 +1,29 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+// Rulla: the identity of the app. The last line of app/build.gradle.kts applies this file, so that no patch touches
+// the version lines of Flow. Those lines change with each of its releases.
+android.productFlavors.auth.applicationIdSuffix = null
+// The version of Flow as its build file names it, for the page about the app and for its list of changes.
+android.defaultConfig.buildConfigField('String', 'FLOW_VERSION', "\"${android.defaultConfig.versionName}\"")
+// English only, so that the app is not half in one language and half in another.
+android.androidResources.localeFilters.clear()
+android.androidResources.localeFilters.add('en')
+android.defaultConfig.buildConfigField('String', 'APP_LANGUAGE_TAGS', '"en"')
+// The commit of this repository, for the first line of each log.
+android.defaultConfig.buildConfigField('String', 'RULLA_BUILD', "\"${project.findProperty('appBuild') ?: 'unknown'}\"")
+android.defaultConfig {
+    applicationId = 'net.rulla.app'
+    if (project.hasProperty('appVersion')) {
+        // versionCode = (major * 10000 + minor * 100 + patch) * 10000 + versionCode of Flow.
+        // It grows with our version and with each release of Flow.
+        def ours = project.property('appVersion').toString()
+        def (major, minor, patch) = ours.tokenize('.')*.toInteger()
+        assert minor < 100 && patch < 100 && versionCode < 10000
+        versionCode = (major * 10000 + minor * 100 + patch) * 10000 + versionCode
+        // Exactly our version: Obtainium compares it with the tag of the release.
+        versionName = ours
+    }
+}
+// -PaccountServer=http://10.0.2.2:8765 sends the sign-in and the lists to tests/standin.py. For tests only.
+android.defaultConfig.buildConfigField('String', 'RULLA_ACCOUNT_SERVER', "\"${project.findProperty('accountServer') ?: ''}\"")
+// The updater of Flow is off: it would offer an app of Flow in place of this one.
+android.productFlavors.auth.buildConfigField('Boolean', 'UPDATER_ENABLED', 'false')

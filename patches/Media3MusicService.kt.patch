@@ -1,0 +1,76 @@
+diff --git a/app/src/main/java/io/github/aedev/flow/service/Media3MusicService.kt b/app/src/main/java/io/github/aedev/flow/service/Media3MusicService.kt
+index c79c67e..f27c315 100644
+--- a/app/src/main/java/io/github/aedev/flow/service/Media3MusicService.kt
++++ b/app/src/main/java/io/github/aedev/flow/service/Media3MusicService.kt
+@@ -499,7 +499,7 @@ class Media3MusicService : MediaLibraryService() {
+         return ExoPlayer
+             .Builder(this)
+             .setMediaSourceFactory(musicSourceFactory)
+-            .setRenderersFactory(musicRenderers(tailEqualizer))
++            .setRenderersFactory(musicRenderers(tailEqualizer, toCar = false))
+             .setAudioAttributes(musicAudioAttributes, false)
+             .setLoadControl(skipOverlapMs?.let(LoadControlFactory::forSkipTail) ?: LoadControlFactory.forMusic())
+             .setPriorityTaskManager(PlaybackPriority.tasks)
+@@ -606,10 +606,14 @@ class Media3MusicService : MediaLibraryService() {
+         player.setOffloadEnabled(allowed)
+     }
+ 
++    private val carOffload by lazy {
++        net.rulla.app.car.Offload(this) { on -> updateOffload { it.copy(enabledByUser = on) } }
++    }
++
+     @OptIn(UnstableApi::class)
+     private fun observeOffload() {
+         lifecycleScope.launch {
+-            prefs.musicAudioOffloadEnabled.collect { enabled -> updateOffload { it.copy(enabledByUser = enabled) } }
++            prefs.musicAudioOffloadEnabled.collect { enabled -> carOffload.chosen(enabled) }
+         }
+         player.addAudioOffloadListener(
+             object : ExoPlayer.AudioOffloadListener {
+@@ -626,17 +630,24 @@ class Media3MusicService : MediaLibraryService() {
+         )
+     }
+ 
+-    private fun musicRenderers(processor: EqualizerAudioProcessor) =
++    private fun musicRenderers(
++        processor: EqualizerAudioProcessor,
++        toCar: Boolean = true,
++    ) =
+         object : androidx.media3.exoplayer.DefaultRenderersFactory(this) {
+             override fun buildAudioSink(
+                 context: android.content.Context,
+                 enableFloatOutput: Boolean,
+                 enableAudioTrackPlaybackParams: Boolean,
+             ): androidx.media3.exoplayer.audio.AudioSink? =
+-                androidx.media3.exoplayer.audio.DefaultAudioSink
+-                    .Builder(context)
+-                    .setAudioProcessorChain(MusicAudioProcessorChain(processor))
+-                    .build()
++                net.rulla.app.car.CarAudioSink(
++                    androidx.media3.exoplayer.audio.DefaultAudioSink
++                        .Builder(context)
++                        .setAudioProcessorChain(MusicAudioProcessorChain(processor))
++                        .build(),
++                    true,
++                    toCar,
++                )
+         }.setExtensionRendererMode(androidx.media3.exoplayer.DefaultRenderersFactory.EXTENSION_RENDERER_MODE_ON)
+ 
+     private fun initializePlayer() {
+@@ -674,6 +685,8 @@ class Media3MusicService : MediaLibraryService() {
+                 .setDeviceVolumeControlEnabled(true)
+                 .build()
+ 
++        net.rulla.app.car.Car.music(player)
++
+         // Expose audio session ID for external audio processors (James DSP, etc.)
+         audioSessionAnnouncer =
+             AudioSessionAnnouncer(audioSessions, AudioEffect.CONTENT_TYPE_MUSIC) { sessionId ->
+@@ -1688,6 +1701,7 @@ class Media3MusicService : MediaLibraryService() {
+     }
+ 
+     override fun onDestroy() {
++        net.rulla.app.car.Car.music(null)
+         MusicServiceState.isRunning = false
+         if (::mediaLibrarySession.isInitialized) {
+             sessionSlot.clear(mediaLibrarySession)

@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_launcher_name" translatable="false">Rulla</string>
+    <string name="app_name">Rulla</string>
+    <string name="app_name_uppercase">RULLA</string>
+    <string name="settings_item_about_flow">About Rulla</string>
+    <string name="welcome_to_flow">Welcome to Rulla</string>
+    <string name="app_lock_prompt_title">Unlock Rulla</string>
+    <string name="app_lock_screen_title">Rulla is locked</string>
+    <string name="crash_title">Rulla closed unexpectedly</string>
+    <string name="ui_crashed_last_session">Rulla crashed last session</string>
+    <string name="ui_flow_logo">Rulla logo</string>
+    <string name="icon_name_flow_red">Rulla</string>
+    <string name="onboarding_welcome_title">Make Rulla yours</string>
+</resources>

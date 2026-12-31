@@ -1,0 +1,22 @@
+diff --git a/app/src/main/java/io/github/aedev/flow/utils/ForeignLanguage.kt b/app/src/main/java/io/github/aedev/flow/utils/ForeignLanguage.kt
+index 13f12c6..8f0e0b0 100644
+--- a/app/src/main/java/io/github/aedev/flow/utils/ForeignLanguage.kt
++++ b/app/src/main/java/io/github/aedev/flow/utils/ForeignLanguage.kt
+@@ -1,7 +1,6 @@
+ package io.github.aedev.flow.utils
+ 
+ import android.content.Context
+-import android.content.res.Resources
+ import android.os.Build
+ import android.os.LocaleList
+ import android.util.LruCache
+@@ -57,7 +56,8 @@ object ForeignLanguage {
+     /** The app's UI language and every language in the system list. */
+     private fun viewerLanguages(context: Context): Set<String> {
+         val app = context.resources.configuration.locales
+-        val system = Resources.getSystem().configuration.locales
++        // Rulla: the app is English, so only the system list names the languages of the phone
++        val system = androidx.core.app.LocaleManagerCompat.getSystemLocales(context).unwrap() as LocaleList
+         return (app.languages() + system.languages()).map(::baseLanguage).filter(String::isNotEmpty).toSet()
+     }
+ 

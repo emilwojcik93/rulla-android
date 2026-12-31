@@ -1,0 +1,15 @@
+diff --git a/app/src/main/java/io/github/aedev/flow/ui/screens/settings/home/SettingsHomeContent.kt b/app/src/main/java/io/github/aedev/flow/ui/screens/settings/home/SettingsHomeContent.kt
+index 00b0276..ef56cec 100644
+--- a/app/src/main/java/io/github/aedev/flow/ui/screens/settings/home/SettingsHomeContent.kt
++++ b/app/src/main/java/io/github/aedev/flow/ui/screens/settings/home/SettingsHomeContent.kt
+@@ -48,6 +48,10 @@ internal fun SettingsListScope.homeContent(
+     state: SettingsHomeState,
+     actions: SettingsHomeActions,
+ ) {
++    group(key = "rulla") {
++        row("rulla.car") { net.rulla.app.car.CarEntry(it) }
++        row("rulla.account") { net.rulla.app.account.AccountEntry(it) }
++    }
+     item(HomeIndex.persona.key) {
+         PersonaEntryCard(
+             persona = state.persona,

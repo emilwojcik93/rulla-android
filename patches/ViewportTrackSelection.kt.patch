@@ -1,0 +1,15 @@
+diff --git a/app/src/main/java/io/github/aedev/flow/player/quality/ViewportTrackSelection.kt b/app/src/main/java/io/github/aedev/flow/player/quality/ViewportTrackSelection.kt
+index 6f11cf1..4c2614d 100644
+--- a/app/src/main/java/io/github/aedev/flow/player/quality/ViewportTrackSelection.kt
++++ b/app/src/main/java/io/github/aedev/flow/player/quality/ViewportTrackSelection.kt
+@@ -62,7 +62,9 @@ internal class ViewportTrackSelection(
+         super.updateSelectedTrack(playbackPositionUs, buffered, availableDurationUs, queue, mediaChunkIterators)
+     }
+ 
+-    private fun fitsViewport(format: Format): Boolean = !PlayerViewport.small || PlayerViewport.fitsSmall(format.width, format.height)
++    private fun fitsViewport(format: Format): Boolean =
++        net.rulla.app.car.Car.fitsSource(format.width, format.height) &&
++            (!PlayerViewport.small || PlayerViewport.fitsSmall(format.width, format.height))
+ 
+     class Factory(
+         private val minDurationForQualityIncreaseMs: Int,

@@ -1,0 +1,13 @@
+diff --git a/app/src/main/java/io/github/aedev/flow/ui/screens/playlists/PlaylistCardRow.kt b/app/src/main/java/io/github/aedev/flow/ui/screens/playlists/PlaylistCardRow.kt
+index 7121403..b4e0c67 100644
+--- a/app/src/main/java/io/github/aedev/flow/ui/screens/playlists/PlaylistCardRow.kt
++++ b/app/src/main/java/io/github/aedev/flow/ui/screens/playlists/PlaylistCardRow.kt
+@@ -134,7 +134,7 @@ internal fun PlaylistCardRow(
+                     maxLines = 2,
+                     overflow = TextOverflow.Ellipsis,
+                 )
+-                Text(
++                if (playlist.videoCount >= 0) Text(
+                     text =
+                         if (isMusic) {
+                             stringResource(R.string.tracks_count_template, playlist.videoCount)

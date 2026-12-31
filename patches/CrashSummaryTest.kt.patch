@@ -1,0 +1,9 @@
+diff --git a/app/src/test/java/io/github/aedev/flow/ui/screens/crash/CrashSummaryTest.kt b/app/src/test/java/io/github/aedev/flow/ui/screens/crash/CrashSummaryTest.kt
+index d8ba8dd..99c75a2 100644
+--- a/app/src/test/java/io/github/aedev/flow/ui/screens/crash/CrashSummaryTest.kt
++++ b/app/src/test/java/io/github/aedev/flow/ui/screens/crash/CrashSummaryTest.kt
+@@ -49,3 +49,3 @@ class CrashSummaryTest {
+             url,
+-        ).startsWith("https://github.com/Flow-Tube/Flow/issues/new?template=bug_report.yml&title=%5BBug%5D%3A%20IllegalArgumentException")
++        ).startsWith("https://github.com/emilwojcik93/rulla-android/issues/new?template=bug_report.yml&title=%5BBug%5D%3A%20IllegalArgumentException")
+         assertThat(url).contains("&app-version=2.2.5&")
