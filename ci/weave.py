@@ -460,7 +460,7 @@ def find_file(source, name):
         return fit[0]
     same += [p for p in source.rglob(want.stem + ".*") if p.suffix in (".java", ".kt") and want.suffix in (".java", ".kt")
              and p not in same]
-    raise Gone(f"no file {name}" + "".join(f"\n    is it {p.relative_to(source)}?" for p in sorted(same)[:5]))
+    raise Gone(f"no file {name}" + "".join(f"\n    is it {p.relative_to(source).as_posix()}?" for p in sorted(same)[:5]))
 
 
 def whole(s, kind):
