@@ -69,8 +69,8 @@ jobs:
           [ "$code" = 3 ] && { echo new=no >> "$GITHUB_OUTPUT"; exit 0; }
           [ "$code" = 0 ] || exit "$code"
           # an open issue for this release and this state of our repository: the same result would come again
-          if gh issue list --repo "$GITHUB_REPOSITORY" --author app/github-actions --state open --json title,body \
-              --jq '.[].body' | grep -qF "Flow $tag, commit $GITHUB_SHA"; then
+          if gh issue list --repo "$GITHUB_REPOSITORY" --state open --limit 500 --json author,body \
+              --jq '.[] | select(.author.is_bot and (.author.login | endswith("github-actions"))) | .body' | grep -qF "Flow $tag, commit $GITHUB_SHA"; then
               echo "the open issue has this result"; exit 0
           fi
           printf 'tag=%s\ncommit=%s\n' "$tag" "$commit" >> "$GITHUB_OUTPUT"
@@ -152,8 +152,8 @@ jobs:
         run: |
           title="New release of Flow"
           # Only an issue that this workflow made: a person can open one with the same title.
-          number=$(gh issue list --repo "$GITHUB_REPOSITORY" --author app/github-actions --state open --limit 500 \
-              --json number,title | jq -r --arg t "$title" 'map(select(.title == $t)) | .[0].number // empty')
+          number=$(gh issue list --repo "$GITHUB_REPOSITORY" --state open --limit 500 --json author,number,title \
+              | jq -r --arg t "$title" 'map(select(.author.is_bot and (.author.login | endswith("github-actions"))) | select(.title == $t)) | .[0].number // empty')
           if [ "$BROKEN" != true ] && [ -z "$MISSING" ]; then
               if [ "$GOOD" = true ] && [ -n "$number" ]; then
                   gh issue close "$number" --repo "$GITHUB_REPOSITORY" --comment "It works now."
