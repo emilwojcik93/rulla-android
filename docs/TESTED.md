@@ -21,6 +21,8 @@ Version 0.4.1 on mobile data, a public film with an account signed in. No car wi
 - The film started 1081 ms after START: 748x420, 30 to 31 pictures a second, sound within 25 ms, no empty buffer.
 - It went on while another app was in front, without a small window.
 - Some seconds after the car went, the film paused and its picture was on the phone again.
+- A second run of 94 seconds: the film started 1005 ms after START, 2820 pictures, none dropped, no empty buffer.
+- In this run the end part that SponsorBlock marks was skipped: the key picture came 217 ms after the FLUSH. The next film started by itself.
 
 ## Android 15 emulator, with `tests/car.py` as the car
 
@@ -57,6 +59,6 @@ added. Over a weak link the film settles at 30 pictures/s after 20 s. Music goes
 
 - The number of films of a playlist, and the history and like of a real account.
 - Heat and battery. USB tethering and hotspot with their holes. HDR.
-- Chapters and SponsorBlock parts in the car.
+- Chapters in the car. SponsorBlock parts in a real car.
 
 The log of Android (logcat) holds titles: Android writes the media session there.
